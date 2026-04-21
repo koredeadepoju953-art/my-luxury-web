@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enny's Luxury | Secure Checkout</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+    <header>
+        <a href="Index.html" class="logo">Enny's Luxury</a>
+        <nav>
+            <ul>
+                <li><a href="Index.html">Home</a></li>
+                <li><a href="product page.html">Collection</a></li>
+                <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">Secure Checkout</h2>
+        
+        <div class="form-container">
+            <h3 style="margin-bottom: 35px; color: var(--accent-gold); text-align: center; font-family: 'Playfair Display', serif; font-size: 24px;">Delivery Information</h3>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" class="form-control" placeholder="YOUR FULL NAME" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" class="form-control" placeholder="+234 XXX XXXX XXX" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" class="form-control" placeholder="EMAIL ADDRESS" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Delivery Address</label>
+                    <textarea class="form-control" rows="4" placeholder="FULL DELIVERY ADDRESS" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Order Notes (Optional)</label>
+                    <textarea class="form-control" rows="2" placeholder="ANY SPECIAL INSTRUCTIONS"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-solid" style="width: 100%; margin-top: 30px; font-size: 15px; padding: 20px;">Complete Purchase</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Enny's Luxury. All rights reserved.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
