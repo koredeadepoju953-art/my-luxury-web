@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Simulating checkout success
             alert("Thank you for your order! Your exquisite items are being prepared for delivery.");
             localStorage.removeItem('ennysLuxuryCart');
-            window.location.href = "Index.html";
+            window.location.href = "index.html";
         });
     }
 });
