@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Enny's Luxury | Cart</title>
     <link rel="stylesheet" href="CSS/style.css">
 </head>
+
 <body>
     <header>
         <a href="index.html" class="logo">Enny's Luxury</a>
@@ -14,19 +16,22 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="product-page.html">Collection</a></li>
                 <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+                <li><a href="checkout.html">Checkout</a></li>
             </ul>
         </nav>
     </header>
 
     <div class="container" style="min-height: 60vh;">
         <h2 class="section-title">Your Shopping Bag</h2>
-        
+
         <div id="cart-contents">
             <table class="cart-table" id="cart-items-table">
                 <thead>
                     <tr>
                         <th>Product Details</th>
                         <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
                         <th>Action</th>
                     </tr>
                 </thead>
@@ -34,13 +39,14 @@
                     <!-- Items will be injected here via JS -->
                 </tbody>
             </table>
-            
+
             <div class="cart-total">
                 Total: ₦<span id="cart-total-amount">0</span>
             </div>
-            
+
             <div style="text-align: right;">
-                <a href="Order form.html" class="btn btn-solid">Secure Checkout</a>
+                <a href="checkout.html" class="btn btn-solid">
+                    Proceed to Checkout</a>
             </div>
         </div>
 
@@ -56,4 +62,5 @@
 
     <script src="js/main.js"></script>
 </body>
+
 </html>
