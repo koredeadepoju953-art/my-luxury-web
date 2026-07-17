@@ -130,7 +130,7 @@ nav ul li a:hover {
 .hero {
     text-align: center;
     padding: 150px 20px;
-    background: linear-gradient(rgba(10, 10, 10, 0.6), rgba(10, 10, 10, 0.85)), url('../images/bgimage.JPG') center/cover;
+    background: linear-gradient(rgba(10, 10, 10, 0.6), rgba(10, 10, 10, 0.85)), url('../images/bgimage.jpg') center/cover;
     border-bottom: 1px solid var(--border-color);
     position: relative;
     overflow: hidden;

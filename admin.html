@@ -280,7 +280,7 @@
     <div class="login-err" id="loginErr"></div>
     <button class="btn" onclick="tryLogin()">Enter Dashboard</button>
     <p class="demo-note">
-  Enter the admin password to continue.
+  Enter the admin password to continue. <br><strong style="color:#d4af37;">Password: enny2024</strong>
 </p>
   </div>
 </div>
@@ -356,7 +356,7 @@
 /* ---------------------------------------------------------
    DEMO AUTH — client-side only, for preview purposes.
 --------------------------------------------------------- */
-const ADMIN_PASSWORD = 'Enny-luxury-22224444';
+const ADMIN_PASSWORD = 'enny2024';
 
 async function tryLogin(){
   const val = document.getElementById('pwInput').value;
@@ -420,10 +420,10 @@ function loadProducts(){
   if(!products){
     products = [
       { id:'p1', name:'Baggy Jeans', price:15000, category:'Trousers',
-        image:'images/baggy 1.JPG',
+        image:'images/baggy1.jpg',
         description:'Classic baggy jeans crafted with heavy-duty denim for style and comfort.' },
       { id:'p2', name:"Men's Luxury Shirts", price:25000, category:'Outerwear',
-        image:'images/shirt.JPG',
+        image:'images/shirt.jpg',
         description:'Premium tailored cotton shirt, perfect for casual elegance or formal attire.' }
     ];
     localStorage.setItem('products', JSON.stringify(products));
@@ -447,9 +447,9 @@ function renderProducts(){
     return;
   }
 
-  grid.innerHTML = products.map(p => `
+    grid.innerHTML = products.map(p => `
     <div class="card">
-      <img src="${p.image || 'images/bgimage.JPG'}" alt="${p.name}">
+      <img src="${p.image || 'images/bgimage.jpg'}" alt="${p.name}">
       <div class="body">
         <div class="cat">${p.category}</div>
         <h3>${p.name}</h3>

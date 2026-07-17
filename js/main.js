@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
             name: 'Baggy Jeans',
             price: 15000,
             category: 'Trousers',
-            image: 'images/baggy 1.JPG',
+            image: 'images/baggy1.jpg',
             description: 'Classic baggy jeans crafted with heavy-duty denim for style and comfort.'
         },
         {
@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
             name: "Men's Luxury Shirts",
             price: 25000,
             category: 'Outerwear',
-            image: 'images/shirt.JPG',
+            image: 'images/shirt.jpg',
             description: 'Premium tailored cotton shirt, perfect for casual elegance or formal attire.'
         },
         {
@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
             name: 'Signature Face Caps',
             price: 8500,
             category: 'Accessories',
-            image: 'images/cap.JPG',
+            image: 'images/cap.jpg',
             description: 'Minimalist designer face cap with adjustable strap and embroidered detailing.'
         },
         {
@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
             name: "Men's Dress Shoes",
             price: 45000,
             category: 'Footwear',
-            image: 'images/shoe.JPG',
+            image: 'images/shoe.jpg',
             description: 'Handcrafted leather dress shoes featuring refined stitching and comfortable soles.'
         },
         {
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
             name: 'Premium Leather Belts',
             price: 12000,
             category: 'Accessories',
-            image: 'images/belts.JPG',
+            image: 'images/belts.jpg',
             description: 'Genuine leather belt finished with a brushed metallic buckle.'
         },
         {
@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
             name: 'Comfort Luxury Slides',
             price: 18000,
             category: 'Footwear',
-            image: 'images/slides.JPG',
+            image: 'images/slides.jpg',
             description: 'Sleek slides offering padded comfort and understated elegance.'
         },
         {
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
             name: 'Designer Sneakers',
             price: 38000,
             category: 'Footwear',
-            image: 'images/shoe.JPG',
+            image: 'images/shoe.jpg',
             description: 'Sporty yet luxurious low-top sneakers designed for all-day luxury.'
         },
         {
@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
             name: 'Elegant Silk Top',
             price: 22000,
             category: 'Dresses',
-            image: 'images/ladies top.JPG',
+            image: 'images/ladies-top.jpg',
             description: 'Glistening silk top for women, perfect for sophisticated evening looks.'
         }
     ];
@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 itemDiv.className = 'product-item';
                 itemDiv.innerHTML = `
                     <div class="product-img-wrapper">
-                        <img src="${p.image || 'images/bgimage.JPG'}" alt="${p.name}">
+                        <img src="${p.image || 'images/bgimage.jpg'}" alt="${p.name}">
                     </div>
                     <div class="product-info">
                         <h3>${p.name}</h3>
@@ -224,7 +224,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 tdProduct.style.gap = '20px';
                 
                 const img = document.createElement('img');
-                img.src = item.image || 'images/bgimage.JPG';
+                img.src = item.image || 'images/bgimage.jpg';
                 img.alt = item.name;
                 img.style.width = '60px';
                 img.style.height = '70px';
