@@ -280,9 +280,8 @@
     <div class="login-err" id="loginErr"></div>
     <button class="btn" onclick="tryLogin()">Enter Dashboard</button>
     <p class="demo-note">
-      Demo password: <strong>atelier2026</strong><br><br>
-      This is a client-side password check for demo purposes. Before going live, replace with real backend authentication.
-    </p>
+  Enter the admin password to continue.
+</p>
   </div>
 </div>
 
@@ -357,23 +356,35 @@
 /* ---------------------------------------------------------
    DEMO AUTH — client-side only, for preview purposes.
 --------------------------------------------------------- */
-const DEMO_PASSWORD = 'atelier2026';
-
-function tryLogin(){
+async function tryLogin(){
   const val = document.getElementById('pwInput').value;
-  if(val === DEMO_PASSWORD){
-    sessionStorage.setItem('atelier_admin', '1');
-    document.getElementById('loginScreen').style.display = 'none';
-    document.getElementById('adminScreen').style.display = 'block';
-    renderProducts();
-    renderOrders();
-  } else {
-    document.getElementById('loginErr').textContent = 'Incorrect password.';
+  const btn = document.querySelector('.login-box .btn');
+  btn.disabled = true;
+  btn.textContent = 'Checking…';
+
+  try {
+    const res = await fetch('/api/admin-login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: val })
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      sessionStorage.setItem('atelier_admin', '1');
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('adminScreen').style.display = 'block';
+      renderProducts();
+      renderOrders();
+    } else {
+      document.getElementById('loginErr').textContent = 'Incorrect password.';
+    }
+  } catch (err) {
+    document.getElementById('loginErr').textContent = 'Something went wrong. Try again.';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Enter Dashboard';
   }
-}
-function logout(){
-  sessionStorage.removeItem('atelier_admin');
-  location.reload();
 }
 if(sessionStorage.getItem('atelier_admin') === '1'){
   document.getElementById('loginScreen').style.display = 'none';
