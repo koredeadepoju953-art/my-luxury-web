@@ -121,7 +121,37 @@ document.addEventListener('DOMContentLoaded', () => {
         saveCart(cart);
     };
 
-    // 3. PRODUCT CATALOG RENDERING (product-page.html)
+    // 3. CART TOAST NOTIFICATION
+    const showCartToast = (productName) => {
+        let toast = document.getElementById('cart-toast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'cart-toast';
+            toast.innerHTML = `
+                <span class="toast-icon">✦</span>
+                <div class="toast-text">
+                    <strong id="toast-product-name"></strong>
+                    <span>Successfully added to your cart</span>
+                </div>
+            `;
+            document.body.appendChild(toast);
+        }
+
+        document.getElementById('toast-product-name').textContent = productName;
+
+        // Clear any pending hide timer
+        if (toast._hideTimer) clearTimeout(toast._hideTimer);
+
+        // Slide in
+        toast.classList.add('show');
+
+        // Slide out after 2.5s
+        toast._hideTimer = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2500);
+    };
+
+    // 4. PRODUCT CATALOG RENDERING (product-page.html)
     const productGrid = document.getElementById('product-list');
     if (productGrid) {
         const renderCatalog = () => {
@@ -161,20 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (product) {
                     addToCart(product);
-
-                    // Premium visual response on buttons
-                    const originalText = e.target.textContent;
-                    e.target.textContent = "Added to Bag";
-                    e.target.style.background = "#fff";
-                    e.target.style.color = "#000";
-                    e.target.style.boxShadow = "0 0 10px rgba(255, 255, 255, 0.5)";
-
-                    setTimeout(() => {
-                        e.target.textContent = originalText;
-                        e.target.style.background = "";
-                        e.target.style.color = "";
-                        e.target.style.boxShadow = "";
-                    }, 1200);
+                    showCartToast(product.name);
                 }
             }
         });

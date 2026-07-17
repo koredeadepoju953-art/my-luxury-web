@@ -274,7 +274,7 @@
 <!-- ================= LOGIN GATE ================= -->
 <div id="loginScreen">
   <div class="login-box">
-    <span class="wordmark">Enny's Luxury</span>
+    <img src="images/logo.png" alt="Enny's Luxury" style="height:60px;width:auto;object-fit:contain;margin-bottom:8px;display:block;margin-left:auto;margin-right:auto;">
     <p>Admin Access Portal</p>
     <input type="password" id="pwInput" placeholder="Password" onkeydown="if(event.key==='Enter')tryLogin()">
     <div class="login-err" id="loginErr"></div>
@@ -288,7 +288,7 @@
 <!-- ================= ADMIN APP ================= -->
 <div id="adminScreen">
   <header>
-    <div class="wordmark">Enny's Luxury — Admin</div>
+    <a href="index.html" style="display:flex;align-items:center;text-decoration:none;"><img src="images/logo.png" alt="Enny's Luxury" style="height:44px;width:auto;object-fit:contain;"></a>
     <div class="right">
       <span id="productCount">0 products</span>
       <a onclick="logout()">Log out</a>
@@ -356,12 +356,27 @@
 /* ---------------------------------------------------------
    DEMO AUTH — client-side only, for preview purposes.
 --------------------------------------------------------- */
+const ADMIN_PASSWORD = 'Enny-luxury-22224444';
+
 async function tryLogin(){
   const val = document.getElementById('pwInput').value;
   const btn = document.querySelector('.login-box .btn');
   btn.disabled = true;
   btn.textContent = 'Checking…';
 
+  // Client-side check first (works without a server)
+  if (val === ADMIN_PASSWORD) {
+    sessionStorage.setItem('atelier_admin', '1');
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('adminScreen').style.display = 'block';
+    renderProducts();
+    renderOrders();
+    btn.disabled = false;
+    btn.textContent = 'Enter Dashboard';
+    return;
+  }
+
+  // If client-side check fails, try server API (Vercel deployment)
   try {
     const res = await fetch('/api/admin-login', {
       method: 'POST',
@@ -380,7 +395,8 @@ async function tryLogin(){
       document.getElementById('loginErr').textContent = 'Incorrect password.';
     }
   } catch (err) {
-    document.getElementById('loginErr').textContent = 'Something went wrong. Try again.';
+    // API unavailable — password already failed client-side check
+    document.getElementById('loginErr').textContent = 'Incorrect password.';
   } finally {
     btn.disabled = false;
     btn.textContent = 'Enter Dashboard';
