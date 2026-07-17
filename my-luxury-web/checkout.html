@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Enny's Luxury</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0a0a;
+    --panel:#151515;
+    --cream:#f1f1f1;
+    --gold:#d4af37;
+    --gold-hover:#f3c63a;
+    --gold-dim:#8f7942;
+    --taupe:#a0a0a0;
+    --line:#333333;
+    --error:#ff5555;
+    --success:#7c9070;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'Montserrat', sans-serif;
+    font-weight:300;
+    min-height:100vh;
+  }
+  h1,h2,h3,.serif{ font-family:'Playfair Display', serif; font-weight:600; letter-spacing:0.01em; }
+
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 28px 6vw;
+    border-bottom:1px solid var(--gold);
+    background: rgba(10, 10, 10, 0.95);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+  .logo-img {
+    height: 52px;
+    width: auto;
+    object-fit: contain;
+    filter: brightness(1);
+    transition: filter 0.3s ease, transform 0.3s ease;
+  }
+  .logo-img:hover {
+    filter: brightness(1.15);
+    transform: scale(1.03);
+  }
+  .steps{ display:flex; gap:10px; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--taupe);}
+  .steps .active{ color:var(--gold); }
+  .steps .sep{ opacity:0.4; }
+
+  .layout{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap:0;
+    min-height: calc(100vh - 90px);
+  }
+  @media (max-width: 900px){
+    .layout{ grid-template-columns: 1fr; }
+  }
+
+  .form-col{ padding: 5vw 6vw; }
+  .summary-col{
+    background:var(--panel);
+    padding: 5vw 4vw;
+    border-left:1px solid var(--line);
+  }
+  @media (max-width: 900px){
+    .summary-col{ border-left:none; border-top:1px solid var(--line); order:-1; }
+  }
+
+  .eyebrow{ font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; display:block;}
+  h2.section-title{ font-size:1.9rem; margin-bottom: 28px; color: var(--gold); }
+
+  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+  @media (max-width:520px){ .field-row{ grid-template-columns:1fr; } }
+  .field{ margin-bottom:16px; }
+  .field label{ display:block; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--taupe); margin-bottom:8px; }
+  .field input, .field select{
+    width:100%; background:var(--ink); border:1px solid var(--line);
+    color:var(--cream); padding:13px 14px; font-family:'Montserrat',sans-serif; font-size:0.95rem;
+    border-radius:2px; outline:none; transition: border-color 0.2s ease;
+  }
+  .field input:focus, .field select:focus{ border-color:var(--gold); }
+  .field.error input{ border-color:var(--error); }
+  .field .err-msg{ color:var(--error); font-size:0.75rem; margin-top:6px; display:none; }
+  .field.error .err-msg{ display:block; }
+
+  .divider{ height:1px; background:var(--line); margin:36px 0; }
+
+  .pay-methods{ display:flex; gap:12px; margin-bottom:24px; }
+  .pay-tab{
+    flex:1; text-align:center; padding:14px 10px; border:1px solid var(--line);
+    font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase; cursor:pointer;
+    color:var(--taupe); border-radius:2px; transition: all 0.2s ease;
+    font-weight: 600;
+  }
+  .pay-tab.active{ border-color:var(--gold); color:var(--gold); }
+
+  .card-visual{
+    border:1px solid var(--gold-dim); border-radius:6px; padding:22px;
+    margin-bottom:24px; background:linear-gradient(135deg, rgba(212,175,55,0.08), transparent);
+    font-family:'Playfair Display', serif;
+  }
+  .card-visual .num{ font-size:1.3rem; letter-spacing:0.12em; margin: 18px 0 14px; color: var(--gold); }
+  .card-visual .row{ display:flex; justify-content:space-between; font-size:0.75rem; color:var(--taupe); font-family:'Montserrat',sans-serif; letter-spacing:0.08em; text-transform:uppercase;}
+
+  .submit-btn{
+    width:100%; background:var(--gold); color:#000; border:none;
+    padding:17px; font-family:'Montserrat',sans-serif; font-size:0.85rem; letter-spacing:0.14em;
+    text-transform:uppercase; cursor:pointer; border-radius:2px; margin-top:8px;
+    transition: background 0.2s ease, box-shadow 0.2s ease; position:relative;
+    font-weight: 600;
+  }
+  .submit-btn:hover{ background:var(--gold-hover); box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
+  .submit-btn:disabled{ opacity:0.6; cursor:not-allowed; }
+
+  .demo-note{
+    font-size:0.72rem; color:var(--taupe); text-align:center; margin-top:14px; line-height:1.6;
+  }
+
+  .summary-item{ display:flex; gap:14px; margin-bottom:20px; align-items:center; }
+  .summary-item img{ width:64px; height:76px; object-fit:cover; border-radius:2px; border:1px solid var(--line); background:#111; }
+  .summary-item .meta{ flex:1; }
+  .summary-item .meta .name{ font-family:'Playfair Display', serif; font-size:1.05rem; font-weight: 600; }
+  .summary-item .meta .qty{ font-size:0.75rem; color:var(--taupe); margin-top:2px; }
+  .summary-item .price{ font-size:0.9rem; color:var(--gold); }
+
+  .totals-row{ display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:12px; color:var(--taupe); }
+  .totals-row.grand{ color:var(--cream); font-size:1.25rem; font-family:'Playfair Display', serif; padding-top:16px; border-top:1px solid var(--line); font-weight: 600; }
+  .totals-row.grand .amt{ color:var(--gold); }
+
+  .promo{ display:flex; gap:8px; margin: 22px 0; }
+  .promo input{ flex:1; background:var(--ink); border:1px solid var(--line); color:var(--cream); padding:11px 12px; border-radius:2px; font-size:0.85rem; font-family: 'Montserrat', sans-serif; }
+  .promo button{ background:transparent; border:1px solid var(--gold); color:var(--gold); padding:0 18px; border-radius:2px; cursor:pointer; font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase; font-family: 'Montserrat', sans-serif; font-weight: 600; transition: all 0.2s; }
+  .promo button:hover{ background: var(--gold); color: #000; }
+
+  .empty-cart{ text-align:center; padding:60px 20px; color:var(--taupe); font-family: 'Playfair Display', serif; font-size: 18px; }
+  .empty-cart a{ color:var(--gold); text-decoration: none; display: inline-block; margin-top: 15px; border: 1px solid var(--gold); padding: 10px 20px; transition: all 0.2s; }
+  .empty-cart a:hover{ background: var(--gold); color: #000; }
+
+  /* Confirmation overlay */
+  .overlay{
+    position:fixed; inset:0; background:rgba(10,10,10,0.98); display:none;
+    align-items:center; justify-content:center; z-index:50; text-align:center; padding:20px;
+  }
+  .overlay.show{ display:flex; }
+  .overlay-inner{ max-width:420px; }
+  .check-circle{
+    width:72px; height:72px; border:1px solid var(--gold); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; margin:0 auto 26px;
+    font-size:1.8rem; color:var(--gold);
+  }
+  .overlay h2{ font-size:2.2rem; margin-bottom:14px; color: var(--gold); }
+  .overlay p{ color:var(--taupe); line-height:1.7; margin-bottom:8px; font-size:0.95rem; }
+  .order-id{ font-family:'Montserrat',sans-serif; letter-spacing:0.1em; color:var(--gold); font-size:0.8rem; margin: 18px 0 28px; text-transform:uppercase; font-weight: 600; }
+  .overlay .home-link{
+    display:inline-block; border:1px solid var(--gold); color:var(--gold);
+    padding:13px 32px; text-decoration:none; font-size:0.8rem; letter-spacing:0.12em;
+    text-transform:uppercase; border-radius:2px; transition: all 0.2s ease;
+    font-weight: 600;
+  }
+  .overlay .home-link:hover{ background:var(--gold); color:#000; }
+
+  .spinner{
+    width:18px; height:18px; border:2px solid rgba(0,0,0,0.3); border-top-color:#000;
+    border-radius:50%; display:inline-block; animation:spin 0.7s linear infinite; vertical-align:middle; margin-right:8px;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="logo"><img src="images/logo.png" alt="Enny's Luxury" class="logo-img"></a>
+  <div class="steps">
+    <span>Cart</span><span class="sep">—</span>
+    <span class="active">Checkout</span><span class="sep">—</span>
+    <span>Confirmation</span>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="form-col">
+    <span class="eyebrow">Step 01 — 02</span>
+    <h2 class="section-title">Shipping &amp; Payment</h2>
+
+    <form id="checkoutForm" novalidate>
+      <div class="field-row">
+        <div class="field" data-field="fullName">
+          <label>Full name</label>
+          <input type="text" id="fullName" placeholder="Adaeze Okafor">
+          <div class="err-msg">Enter the name for delivery.</div>
+        </div>
+        <div class="field" data-field="phone">
+          <label>Phone number</label>
+          <input type="tel" id="phone" placeholder="080X XXX XXXX">
+          <div class="err-msg">Enter a valid phone number.</div>
+        </div>
+      </div>
+
+      <div class="field" data-field="email">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="you@example.com">
+        <div class="err-msg">Enter a valid email address.</div>
+      </div>
+
+      <div class="field" data-field="address">
+        <label>Delivery address</label>
+        <input type="text" id="address" placeholder="12 Admiralty Way, Lekki Phase 1">
+        <div class="err-msg">Enter your delivery address.</div>
+      </div>
+
+      <div class="field-row">
+        <div class="field" data-field="city">
+          <label>City</label>
+          <input type="text" id="city" placeholder="Lagos">
+          <div class="err-msg">Enter your city.</div>
+        </div>
+        <div class="field" data-field="state">
+          <label>State</label>
+          <input type="text" id="state" placeholder="Lagos State">
+          <div class="err-msg">Enter your state.</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <span class="eyebrow">Payment method</span>
+      <div class="pay-methods">
+        <div class="pay-tab active" data-method="card">Card</div>
+        <div class="pay-tab" data-method="transfer">Bank Transfer</div>
+        <div class="pay-tab" data-method="ussd">USSD</div>
+      </div>
+
+      <div id="cardPanel">
+        <div class="card-visual">
+          <div class="row"><span>Demo Card</span><span>VISA</span></div>
+          <div class="num" id="cardNumDisplay">•••• •••• •••• ••••</div>
+          <div class="row"><span id="nameDisplay">FULL NAME</span><span id="expDisplay">MM/YY</span></div>
+        </div>
+        <div class="field-row">
+          <div class="field" data-field="cardNumber" style="grid-column:1/-1;">
+            <label>Card number</label>
+            <input type="text" id="cardNumber" placeholder="4242 4242 4242 4242" maxlength="19">
+            <div class="err-msg">Enter a 16-digit card number.</div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field" data-field="expiry">
+            <label>Expiry</label>
+            <input type="text" id="expiry" placeholder="MM/YY" maxlength="5">
+            <div class="err-msg">Enter a valid expiry date.</div>
+          </div>
+          <div class="field" data-field="cvv">
+            <label>CVV</label>
+            <input type="text" id="cvv" placeholder="123" maxlength="4">
+            <div class="err-msg">Enter the 3-digit CVV.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="transferPanel" style="display:none;">
+        <div class="card-visual">
+          <div class="row"><span>Bank</span><span>Enny's Luxury Bank Plc</span></div>
+          <div class="num" style="font-size:1.1rem;">1024 883 912</div>
+          <div class="row"><span>Account name</span><span>Enny's Luxury Ltd</span></div>
+        </div>
+        <p style="color:var(--taupe); font-size:0.85rem; line-height:1.6;">Transfer the exact order amount to the account above, then click "Place order" — this demo confirms automatically without a real transfer.</p>
+      </div>
+
+      <div id="ussdPanel" style="display:none;">
+        <div class="card-visual">
+          <div class="row"><span>Dial code</span><span>Enny's Bank</span></div>
+          <div class="num" style="font-size:1.4rem;">*883*1024#</div>
+        </div>
+        <p style="color:var(--taupe); font-size:0.85rem; line-height:1.6;">Dial the code above on the phone linked to your account. This demo confirms automatically without a real USSD session.</p>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Place order</button>
+      <p class="demo-note">This is a demo checkout. No real payment is processed — swap in Paystack, Flutterwave, or Stripe when you go live.</p>
+    </form>
+  </div>
+
+  <div class="summary-col">
+    <span class="eyebrow">Order Summary</span>
+    <h3 class="section-title" style="font-size:1.5rem; margin-bottom:24px;">Your Selection</h3>
+
+    <div id="itemsList"></div>
+
+    <div class="promo">
+      <input type="text" id="promoCode" placeholder="Promo code">
+      <button type="button" id="applyPromo">Apply</button>
+    </div>
+
+    <div class="totals-row"><span>Subtotal</span><span id="subtotalAmt">₦0</span></div>
+    <div class="totals-row"><span>Shipping</span><span id="shippingAmt">₦0</span></div>
+    <div class="totals-row" id="discountRow" style="display:none;"><span>Discount</span><span id="discountAmt">-₦0</span></div>
+    <div class="totals-row grand"><span>Total</span><span class="amt" id="totalAmt">₦0</span></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="overlay-inner">
+    <div class="check-circle">✓</div>
+    <h2>Order Confirmed</h2>
+    <p>Thank you — your order has been placed. A confirmation has been logged to the database.</p>
+    <div class="order-id" id="orderIdDisplay">ORDER #—</div>
+    <a href="index.html" class="home-link" id="continueLink">Continue Shopping</a>
+  </div>
+</div>
+
+<script>
+const CART_KEY = 'ennys_luxury_cart';
+const ORDERS_KEY = 'ennys_luxury_orders';
+
+function loadCart(){
+  return JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+}
+
+function formatNaira(n){
+  return '₦' + n.toLocaleString('en-NG');
+}
+
+let cart = loadCart();
+let discount = 0;
+const SHIPPING = 5000;
+
+function renderSummary(){
+  const list = document.getElementById('itemsList');
+  list.innerHTML = '';
+  let subtotal = 0;
+  
+  if(cart.length === 0){
+    list.innerHTML = `<div class="empty-cart">Your cart is empty.<br><a href="product-page.html">Return to shop</a></div>`;
+    document.getElementById('submitBtn').disabled = true;
+    document.getElementById('subtotalAmt').textContent = formatNaira(0);
+    document.getElementById('shippingAmt').textContent = formatNaira(0);
+    document.getElementById('totalAmt').textContent = formatNaira(0);
+    return;
+  }
+
+  cart.forEach(item => {
+    subtotal += item.price * item.qty;
+    const row = document.createElement('div');
+    row.className = 'summary-item';
+    row.innerHTML = `
+      <img src="${item.image || 'images/bgimage.jpg'}" alt="${item.name}">
+      <div class="meta">
+        <div class="name">${item.name}</div>
+        <div class="qty">Qty ${item.qty}</div>
+      </div>
+      <div class="price">${formatNaira(item.price * item.qty)}</div>
+    `;
+    list.appendChild(row);
+  });
+
+  const total = subtotal + SHIPPING - discount;
+  document.getElementById('subtotalAmt').textContent = formatNaira(subtotal);
+  document.getElementById('shippingAmt').textContent = formatNaira(SHIPPING);
+  document.getElementById('totalAmt').textContent = formatNaira(total);
+  if(discount > 0){
+    document.getElementById('discountRow').style.display = 'flex';
+    document.getElementById('discountAmt').textContent = '-' + formatNaira(discount);
+  } else {
+    document.getElementById('discountRow').style.display = 'none';
+  }
+}
+renderSummary();
+
+document.getElementById('applyPromo').addEventListener('click', () => {
+  const code = document.getElementById('promoCode').value.trim().toUpperCase();
+  if(code === 'MAISON10' || code === 'ENNY10'){
+    const subtotal = cart.reduce((s,i)=>s+i.price*i.qty,0);
+    discount = Math.round(subtotal * 0.10);
+    alert('Promo code applied successfully! 10% discount has been subtracted.');
+  } else {
+    discount = 0;
+    if(code) alert('Invalid code. Try ENNY10 for a 10% discount.');
+  }
+  renderSummary();
+});
+
+// Payment method tabs
+document.querySelectorAll('.pay-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.pay-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const method = tab.dataset.method;
+    document.getElementById('cardPanel').style.display = method==='card' ? 'block':'none';
+    document.getElementById('transferPanel').style.display = method==='transfer' ? 'block':'none';
+    document.getElementById('ussdPanel').style.display = method==='ussd' ? 'block':'none';
+  });
+});
+
+// Card visual live update
+const cardNumberInput = document.getElementById('cardNumber');
+if (cardNumberInput) {
+  cardNumberInput.addEventListener('input', (e) => {
+    let v = e.target.value.replace(/\D/g,'').slice(0,16);
+    e.target.value = v.replace(/(.{4})/g,'$1 ').trim();
+    document.getElementById('cardNumDisplay').textContent = e.target.value.padEnd(19,'•').slice(0,19) || '•••• •••• •••• ••••';
+  });
+}
+const fullNameInput = document.getElementById('fullName');
+if (fullNameInput) {
+  fullNameInput.addEventListener('input', (e) => {
+    document.getElementById('nameDisplay').textContent = e.target.value.toUpperCase() || 'FULL NAME';
+  });
+}
+const expiryInput = document.getElementById('expiry');
+if (expiryInput) {
+  expiryInput.addEventListener('input', (e) => {
+    let v = e.target.value.replace(/\D/g,'').slice(0,4);
+    if(v.length > 2) v = v.slice(0,2) + '/' + v.slice(2);
+    e.target.value = v;
+    document.getElementById('expDisplay').textContent = v || 'MM/YY';
+  });
+}
+
+// Validation
+function showError(fieldId, hasError){
+  const wrap = document.querySelector(`[data-field="${fieldId}"]`);
+  if(wrap) wrap.classList.toggle('error', hasError);
+}
+
+function validate(){
+  let valid = true;
+  const required = ['fullName','phone','email','address','city','state'];
+  required.forEach(id => {
+    const val = document.getElementById(id).value.trim();
+    const bad = val.length === 0;
+    showError(id, bad);
+    if(bad) valid = false;
+  });
+
+  const email = document.getElementById('email').value.trim();
+  if(email && !/^\S+@\S+\.\S+$/.test(email)){ showError('email', true); valid = false; }
+
+  const activeMethod = document.querySelector('.pay-tab.active').dataset.method;
+  if(activeMethod === 'card'){
+    const cardNum = document.getElementById('cardNumber').value.replace(/\s/g,'');
+    const expiry = document.getElementById('expiry').value;
+    const cvv = document.getElementById('cvv').value;
+    if(cardNum.length !== 16){ showError('cardNumber', true); valid = false; }
+    if(!/^\d{2}\/\d{2}$/.test(expiry)){ showError('expiry', true); valid = false; }
+    if(cvv.length < 3){ showError('cvv', true); valid = false; }
+  }
+  return valid;
+}
+
+// Fake payment processing
+function processPayment(){
+  return new Promise(resolve => {
+    setTimeout(() => resolve({ success: true }), 1600);
+  });
+}
+
+document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if(cart.length === 0) return;
+  if(!validate()) return;
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Processing payment…';
+
+  const result = await processPayment();
+
+  if(result.success){
+    const subtotal = cart.reduce((s,i)=>s+i.price*i.qty,0);
+    const order = {
+      id: 'ORD-' + Date.now().toString().slice(-8),
+      date: new Date().toISOString(),
+      customer: {
+        name: document.getElementById('fullName').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        address: document.getElementById('address').value.trim(),
+        city: document.getElementById('city').value.trim(),
+        state: document.getElementById('state').value.trim(),
+      },
+      items: cart,
+      subtotal, 
+      shipping: SHIPPING, 
+      discount,
+      total: subtotal + SHIPPING - discount,
+      status: 'Paid',
+      paymentMethod: document.querySelector('.pay-tab.active').dataset.method
+    };
+    
+    const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+    orders.push(order);
+    localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+    localStorage.removeItem(CART_KEY);
+
+    document.getElementById('orderIdDisplay').textContent = 'ORDER #' + order.id;
+    document.getElementById('overlay').classList.add('show');
+  } else {
+    btn.disabled = false;
+    btn.textContent = 'Place order';
+    alert('Payment failed. Please try again.');
+  }
+});
+</script>
+
+</body>
+</html>

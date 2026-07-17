@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Enny's Luxury</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0a0a;
+    --ivory:#f1f1f1;
+    --brass:#d4af37;
+    --brass-hover:#f3c63a;
+    --line:#333333;
+    --line-light:#444444;
+    --panel:#151515;
+    --error:#ff5555;
+    --success:#7c9070;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--ink);
+    color:var(--ivory);
+    font-family:'Montserrat',sans-serif;
+    font-weight:300;
+    min-height:100vh;
+  }
+  .wordmark{
+    font-family:'Playfair Display',serif;
+    letter-spacing:0.25em;
+    font-size:16px;
+    font-weight:600;
+    color:var(--brass);
+    text-transform:uppercase;
+  }
+
+  /* ---------- LOGIN GATE ---------- */
+  #loginScreen{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+  }
+  .login-box{width:320px;text-align:center;}
+  .login-box .wordmark{display:block;margin-bottom:8px;}
+  .login-box p{color:#888;font-size:13px;margin-bottom:32px;}
+  .login-box input{
+    width:100%;
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--line-light);
+    color:var(--ivory);
+    font-size:16px;
+    padding:10px 2px;
+    text-align:center;
+    outline:none;
+    margin-bottom:20px;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .login-box input:focus{border-color:var(--brass);}
+  .login-err{color:var(--error);font-size:12px;height:16px;margin-bottom:14px;}
+  .btn{
+    background:var(--brass);
+    color:#000;
+    border:none;
+    padding:14px 30px;
+    font-size:12px;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    cursor:pointer;
+    font-weight:600;
+    font-family:'Montserrat',sans-serif;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .btn:hover{background:var(--brass-hover); box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);}
+  .demo-note{
+    margin-top:40px;
+    font-size:11px;
+    color:#555;
+    max-width:320px;
+    line-height:1.6;
+  }
+
+  /* ---------- ADMIN APP ---------- */
+  #adminScreen{display:none;}
+  header{
+    padding:24px 5vw;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background: rgba(10, 10, 10, 0.95);
+  }
+  header .right{display:flex;align-items:center;gap:20px;font-size:12px;color:#888;}
+  header .right a{color:#888;cursor:pointer;text-decoration:underline;}
+
+  main{max-width:1200px;margin:0 auto;padding:50px 5vw;}
+  h1{font-family:'Playfair Display',serif;font-size:32px;font-weight:600;margin-bottom:4px;color: var(--brass);}
+  .sub{color:#999;font-size:14px;margin-bottom:44px;}
+
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:32px;
+    margin-bottom:50px;
+  }
+  .panel h2{
+    font-family:'Playfair Display',serif;
+    font-size:22px;
+    font-weight:600;
+    margin-bottom:24px;
+    color: var(--brass);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+  }
+  label{
+    display:block;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:#999;
+    margin-bottom:8px;
+    font-weight: 600;
+  }
+  .field{margin-bottom:20px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  input,select,textarea{
+    width:100%;
+    background:var(--ink);
+    border:1px solid var(--line);
+    color:var(--ivory);
+    font-family:'Montserrat',sans-serif;
+    font-size:15px;
+    padding:9px 12px;
+    outline:none;
+    border-radius:2px;
+    transition: border-color 0.2s;
+  }
+  textarea{resize:vertical;min-height:60px;}
+  input:focus,select:focus,textarea:focus{border-color:var(--brass);}
+  select option{background:var(--panel);}
+
+  /* product grid */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:20px;
+  }
+  .card{
+    border:1px solid var(--line);
+    background:var(--ink);
+    overflow:hidden;
+    transition: border-color 0.3s;
+  }
+  .card:hover{ border-color: var(--brass); }
+  .card img{
+    width:100%;height:220px;object-fit:cover;
+    background:#1e1e1f;
+  }
+  .card .body{padding:16px;}
+  .card .cat{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.08em;
+    color:var(--brass);
+    text-transform:uppercase;
+    font-weight: 500;
+  }
+  .card h3{
+    font-family:'Playfair Display',serif;
+    font-size:18px;
+    font-weight:600;
+    margin:6px 0 4px 0;
+  }
+  .card .price{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:14px;
+    color:#ccc;
+    margin-bottom:14px;
+  }
+  .card .actions{display:flex;gap:10px;}
+  .card .actions button{
+    flex:1;
+    background:none;
+    border:1px solid var(--line-light);
+    color:var(--ivory);
+    padding:8px;
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    cursor:pointer;
+    font-family: 'Montserrat', sans-serif;
+    transition: all 0.2s;
+  }
+  .card .actions button.del:hover{border-color:var(--error);color:var(--error);}
+  .card .actions button.edit:hover{border-color:var(--brass);color:var(--brass);}
+
+  .empty{
+    color:#666;
+    font-size:13px;
+    padding:40px 0;
+    text-align:center;
+    border:1px dashed var(--line-light);
+  }
+
+  .toast{
+    position:fixed;
+    bottom:30px;left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--brass);
+    color:#000;
+    padding:12px 26px;
+    font-size:13px;
+    letter-spacing:0.03em;
+    opacity:0;
+    transition:.3s;
+    pointer-events:none;
+    z-index: 100;
+    font-weight: 600;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* Orders table styles */
+  .order-table-container {
+    overflow-x: auto;
+  }
+  .order-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 13px;
+  }
+  .order-table th, .order-table td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .order-table th {
+    color: var(--brass);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .status-select {
+    background: var(--ink);
+    border: 1px solid var(--line-light);
+    color: var(--ivory);
+    padding: 6px;
+    font-size: 11px;
+    outline: none;
+    border-radius: 2px;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .status-select:focus {
+    border-color: var(--brass);
+  }
+  .order-items-list {
+    font-size: 12px;
+    color: #ccc;
+    list-style: none;
+    padding-left: 0;
+  }
+  .order-items-list li {
+    margin-bottom: 4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN GATE ================= -->
+<div id="loginScreen">
+  <div class="login-box">
+    <img src="images/logo.png" alt="Enny's Luxury" style="height:60px;width:auto;object-fit:contain;margin-bottom:8px;display:block;margin-left:auto;margin-right:auto;">
+    <p>Admin Access Portal</p>
+    <input type="password" id="pwInput" placeholder="Password" onkeydown="if(event.key==='Enter')tryLogin()">
+    <div class="login-err" id="loginErr"></div>
+    <button class="btn" onclick="tryLogin()">Enter Dashboard</button>
+    <p class="demo-note">
+  Enter the admin password to continue.
+</p>
+  </div>
+</div>
+
+<!-- ================= ADMIN APP ================= -->
+<div id="adminScreen">
+  <header>
+    <a href="index.html" style="display:flex;align-items:center;text-decoration:none;"><img src="images/logo.png" alt="Enny's Luxury" style="height:44px;width:auto;object-fit:contain;"></a>
+    <div class="right">
+      <span id="productCount">0 products</span>
+      <a onclick="logout()">Log out</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>Product Catalogue &amp; Orders</h1>
+    <p class="sub">Add, edit, and remove storefront pieces, and track customer checkout orders.</p>
+
+    <!-- Product addition panel -->
+    <div class="panel">
+      <h2 id="formTitle">Add a product</h2>
+      <div class="field">
+        <label>Product name</label>
+        <input type="text" id="pName" placeholder="Silk Wrap Blazer">
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label>Price (₦)</label>
+          <input type="number" id="pPrice" placeholder="185000" min="0">
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <select id="pCategory">
+            <option value="Outerwear">Outerwear</option>
+            <option value="Dresses">Dresses</option>
+            <option value="Trousers">Trousers</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Footwear">Footwear</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Image URL</label>
+        <input type="text" id="pImage" placeholder="images/baggy-1.jpg">
+      </div>
+      <div class="field">
+        <label>Description</label>
+        <textarea id="pDesc" placeholder="Short description shown on the product page"></textarea>
+      </div>
+      <button class="btn" id="saveBtn" onclick="saveProduct()">Add product</button>
+      <button class="btn" style="background:none;border:1px solid var(--line-light);color:var(--ivory);margin-left:12px;display:none;" id="cancelBtn" onclick="cancelEdit()">Cancel edit</button>
+    </div>
+
+    <!-- Orders Panel -->
+    <div class="panel">
+      <h2>Customer Orders</h2>
+      <div class="order-table-container" id="ordersSection">
+        <!-- Customer orders table populated dynamically -->
+      </div>
+    </div>
+
+    <!-- Product catalog grid panel -->
+    <div class="panel">
+      <h2>Current catalogue</h2>
+      <div class="grid" id="productGrid"></div>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------------------------------------------------------
+   DEMO AUTH — client-side only, for preview purposes.
+--------------------------------------------------------- */
+const ADMIN_PASSWORD = 'Enny-luxury-22224444';
+
+async function tryLogin(){
+  const val = document.getElementById('pwInput').value;
+  const btn = document.querySelector('.login-box .btn');
+  btn.disabled = true;
+  btn.textContent = 'Checking…';
+
+  // Client-side check first (works without a server)
+  if (val === ADMIN_PASSWORD) {
+    sessionStorage.setItem('atelier_admin', '1');
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('adminScreen').style.display = 'block';
+    renderProducts();
+    renderOrders();
+    btn.disabled = false;
+    btn.textContent = 'Enter Dashboard';
+    return;
+  }
+
+  // If client-side check fails, try server API (Vercel deployment)
+  try {
+    const res = await fetch('/api/admin-login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: val })
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      sessionStorage.setItem('atelier_admin', '1');
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('adminScreen').style.display = 'block';
+      renderProducts();
+      renderOrders();
+    } else {
+      document.getElementById('loginErr').textContent = 'Incorrect password.';
+    }
+  } catch (err) {
+    // API unavailable — password already failed client-side check
+    document.getElementById('loginErr').textContent = 'Incorrect password.';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Enter Dashboard';
+  }
+}
+if(sessionStorage.getItem('atelier_admin') === '1'){
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('adminScreen').style.display = 'block';
+  // Runs after elements are ready
+  window.addEventListener('DOMContentLoaded', () => {
+    renderProducts();
+    renderOrders();
+  });
+}
+
+/* ---------------------------------------------------------
+   PRODUCT DATA LAYER
+--------------------------------------------------------- */
+function loadProducts(){
+  let products = JSON.parse(localStorage.getItem('products') || 'null');
+  if(!products){
+    products = [
+      { id:'p1', name:'Baggy Jeans', price:15000, category:'Trousers',
+        image:'images/baggy-1.jpg',
+        description:'Classic baggy jeans crafted with heavy-duty denim for style and comfort.' },
+      { id:'p2', name:"Men's Luxury Shirts", price:25000, category:'Outerwear',
+        image:'images/shirt.jpg',
+        description:'Premium tailored cotton shirt, perfect for casual elegance or formal attire.' }
+    ];
+    localStorage.setItem('products', JSON.stringify(products));
+  }
+  return products;
+}
+function saveProducts(products){
+  localStorage.setItem('products', JSON.stringify(products));
+}
+
+let editingId = null;
+
+function renderProducts(){
+  const products = loadProducts();
+  const grid = document.getElementById('productGrid');
+  if(!grid) return;
+  document.getElementById('productCount').textContent = products.length + ' product' + (products.length===1?'':'s');
+
+  if(products.length === 0){
+    grid.innerHTML = '<div class="empty">No products yet — add your first piece above.</div>';
+    return;
+  }
+
+  grid.innerHTML = products.map(p => `
+    <div class="card">
+      <img src="${p.image || 'images/bgimage.jpg'}" alt="${p.name}">
+      <div class="body">
+        <div class="cat">${p.category}</div>
+        <h3>${p.name}</h3>
+        <div class="price">₦${Number(p.price).toLocaleString('en-NG')}</div>
+        <div class="actions">
+          <button class="edit" onclick="editProduct('${p.id}')">Edit</button>
+          <button class="del" onclick="deleteProduct('${p.id}')">Delete</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function saveProduct(){
+  const name = document.getElementById('pName').value.trim();
+  const price = document.getElementById('pPrice').value;
+  const category = document.getElementById('pCategory').value;
+  const image = document.getElementById('pImage').value.trim();
+  const description = document.getElementById('pDesc').value.trim();
+
+  if(!name || !price || !image){
+    showToast('Please fill in name, price, and image URL.');
+    return;
+  }
+
+  let products = loadProducts();
+
+  if(editingId){
+    products = products.map(p => p.id === editingId
+      ? { ...p, name, price:Number(price), category, image, description }
+      : p);
+    showToast('Product updated.');
+  } else {
+    products.push({
+      id: 'p' + Date.now(),
+      name, price:Number(price), category, image, description
+    });
+    showToast('Product added.');
+  }
+
+  saveProducts(products);
+  cancelEdit();
+  renderProducts();
+}
+
+function editProduct(id){
+  const products = loadProducts();
+  const p = products.find(x => x.id === id);
+  if(!p) return;
+  editingId = id;
+  document.getElementById('pName').value = p.name;
+  document.getElementById('pPrice').value = p.price;
+  document.getElementById('pCategory').value = p.category;
+  document.getElementById('pImage').value = p.image;
+  document.getElementById('pDesc').value = p.description || '';
+  document.getElementById('formTitle').textContent = 'Edit product';
+  document.getElementById('saveBtn').textContent = 'Save changes';
+  document.getElementById('cancelBtn').style.display = 'inline-block';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function cancelEdit(){
+  editingId = null;
+  ['pName','pPrice','pImage','pDesc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('pCategory').selectedIndex = 0;
+  document.getElementById('formTitle').textContent = 'Add a product';
+  document.getElementById('saveBtn').textContent = 'Add product';
+  document.getElementById('cancelBtn').style.display = 'none';
+}
+
+function deleteProduct(id){
+  if(!confirm('Remove this product from the catalogue?')) return;
+  let products = loadProducts().filter(p => p.id !== id);
+  saveProducts(products);
+  renderProducts();
+  showToast('Product removed.');
+}
+
+/* ---------------------------------------------------------
+   ORDERS DATA LAYER
+--------------------------------------------------------- */
+const ORDERS_KEY = 'ennys_luxury_orders';
+
+function loadOrders(){
+  return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+}
+
+function saveOrders(orders){
+  localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+}
+
+function renderOrders(){
+  const orders = loadOrders();
+  const container = document.getElementById('ordersSection');
+  if(!container) return;
+  
+  if(orders.length === 0){
+    container.innerHTML = '<div class="empty">No customer orders have been logged yet.</div>';
+    return;
+  }
+
+  let html = `
+    <table class="order-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Date</th>
+          <th>Customer Details</th>
+          <th>Items (Qty)</th>
+          <th>Total</th>
+          <th>Method</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+
+  orders.forEach(order => {
+    const dateStr = new Date(order.date).toLocaleDateString('en-NG', {
+      year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute:'2-digit'
+    });
+
+    const itemsHtml = order.items.map(item => `
+      <li>${item.name} (x${item.qty})</li>
+    `).join('');
+
+    const customerInfo = `
+      <strong>${order.customer.name}</strong><br>
+      <span style="font-size:11px;color:#aaa;line-height:1.4;display:inline-block;margin-top:4px;">
+        ${order.customer.phone} | ${order.customer.email}<br>
+        ${order.customer.address}, ${order.customer.city}, ${order.customer.state}
+      </span>
+    `;
+
+    const statusOptions = ['Paid', 'Preparing', 'Shipped', 'Delivered', 'Cancelled'].map(st => `
+      <option value="${st}" ${order.status === st ? 'selected' : ''}>${st}</option>
+    `).join('');
+
+    html += `
+      <tr>
+        <td style="font-family:'IBM Plex Mono',monospace; font-weight:500; color:var(--brass);">${order.id}</td>
+        <td>${dateStr}</td>
+        <td>${customerInfo}</td>
+        <td>
+          <ul class="order-items-list">
+            ${itemsHtml}
+          </ul>
+        </td>
+        <td style="font-family:'IBM Plex Mono',monospace; font-weight:500; color:var(--brass);">₦${Number(order.total).toLocaleString('en-NG')}</td>
+        <td style="text-transform:uppercase; font-size:11px; font-weight: 500;">${order.paymentMethod || 'card'}</td>
+        <td>
+          <select class="status-select" onchange="updateOrderStatus('${order.id}', this.value)">
+            ${statusOptions}
+          </select>
+        </td>
+        <td>
+          <button class="del" style="background:none; border:1px solid var(--line-light); color:var(--error); padding:6px 12px; font-size:11px; cursor:pointer; text-transform:uppercase; font-family:'Montserrat',sans-serif;" onclick="deleteOrder('${order.id}')">Delete</button>
+        </td>
+      </tr>
+    `;
+  });
+
+  html += '</tbody></table>';
+  container.innerHTML = html;
+}
+
+function updateOrderStatus(orderId, newStatus){
+  let orders = loadOrders();
+  orders = orders.map(o => o.id === orderId ? { ...o, status: newStatus } : o);
+  saveOrders(orders);
+  showToast(`Order ${orderId} status updated to ${newStatus}.`);
+}
+
+function deleteOrder(orderId){
+  if(!confirm(`Are you sure you want to delete order ${orderId}?`)) return;
+  let orders = loadOrders().filter(o => o.id !== orderId);
+  saveOrders(orders);
+  renderOrders();
+  showToast(`Order ${orderId} has been deleted.`);
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=> t.classList.remove('show'), 2200);
+}
+
+// Initial render checks
+window.addEventListener('load', () => {
+  if(sessionStorage.getItem('atelier_admin') === '1'){
+    renderProducts();
+    renderOrders();
+  }
+});
+</script>
+</body>
+</html>

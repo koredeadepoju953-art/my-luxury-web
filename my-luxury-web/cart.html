@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enny's Luxury | Cart</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="logo"><img src="images/logo.png" alt="Enny's Luxury" class="logo-img"></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="product-page.html">Collection</a></li>
+                <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+                <li><a href="checkout.html">Checkout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container" style="min-height: 60vh;">
+        <h2 class="section-title">Your Shopping Bag</h2>
+
+        <div id="cart-contents">
+            <table class="cart-table" id="cart-items-table">
+                <thead>
+                    <tr>
+                        <th>Product Details</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="cart-items-body">
+                    <!-- Items will be injected here via JS -->
+                </tbody>
+            </table>
+
+            <div class="cart-total">
+                Total: ₦<span id="cart-total-amount">0</span>
+            </div>
+
+            <div style="text-align: right;">
+                <a href="checkout.html" class="btn btn-solid">
+                    Proceed to Checkout</a>
+            </div>
+        </div>
+
+        <div id="empty-cart-msg" style="text-align: center; display: none;">
+            <p style="font-size: 18px; margin-bottom: 30px; color: #a0a0a0;">Your luxurious bag is currently empty.</p>
+            <a href="product-page.html" class="btn btn-solid">Discover our Collection</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Enny's Luxury. All rights reserved.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
