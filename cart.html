@@ -1,66 +1,466 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enny's Luxury | Cart</title>
+    <title>Shopping Bag | Enny's Luxury</title>
+    <meta name="description" content="Review the items in your Enny's Luxury shopping bag and proceed to secure checkout.">
     <link rel="stylesheet" href="CSS/style.css">
-</head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .cart-page { min-height: 80vh; }
+        .cart-page .container { padding-top: 140px; }
 
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--muted);
+            margin-bottom: 50px;
+        }
+        .breadcrumb a { color: var(--muted); transition: color .2s; }
+        .breadcrumb a:hover { color: var(--gold); }
+        .breadcrumb .sep { opacity: .4; }
+        .breadcrumb .current { color: var(--gold); }
+
+        /* Cart Layout */
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* Cart Table */
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .cart-table thead th {
+            padding: 0 0 20px;
+            text-align: left;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--muted);
+            font-weight: 500;
+            border-bottom: 1px solid var(--border);
+        }
+        .cart-table tbody td {
+            padding: 28px 0;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+        .cart-table tbody tr:last-child td { border-bottom: none; }
+
+        .cart-product {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .cart-product-img {
+            width: 90px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            flex-shrink: 0;
+        }
+        .cart-product-info h4 { font-size: 17px; margin-bottom: 4px; }
+        .cart-product-info p  { font-size: 13px; color: var(--muted); }
+
+        .cart-price { font-size: 17px; color: var(--gold); font-weight: 300; }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            width: fit-content;
+        }
+        .qty-btn {
+            width: 36px; height: 36px;
+            background: none;
+            border: none;
+            color: var(--white);
+            cursor: pointer;
+            font-size: 16px;
+            transition: color .2s, background .2s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .qty-btn:hover { color: var(--gold); background: var(--gold-dim); }
+        .qty-display {
+            width: 44px;
+            text-align: center;
+            font-size: 15px;
+            border-left: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            padding: 6px 0;
+            background: none;
+            color: var(--white);
+            border-top: none; border-bottom: none;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 18px;
+            transition: color .2s;
+            padding: 6px;
+            display: flex;
+        }
+        .remove-btn:hover { color: #ef4444; }
+
+        /* Order Summary panel */
+        .cart-summary-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 36px;
+            position: sticky;
+            top: 100px;
+        }
+        .cart-summary-panel h3 {
+            font-size: 22px;
+            margin-bottom: 28px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            margin-bottom: 14px;
+            color: var(--muted);
+        }
+        .summary-row.total {
+            font-size: 20px;
+            color: var(--white);
+            font-family: 'Playfair Display', serif;
+            border-top: 1px solid var(--border);
+            padding-top: 18px;
+            margin-top: 8px;
+        }
+        .summary-row.total span:last-child { color: var(--gold); }
+
+        .promo-box {
+            margin: 24px 0;
+            display: flex;
+            gap: 0;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+        .promo-box input {
+            flex: 1;
+            padding: 13px 16px;
+            background: transparent;
+            border: none;
+            color: var(--white);
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+        .promo-box input::placeholder { color: var(--muted); }
+        .promo-box button {
+            padding: 13px 18px;
+            background: none;
+            border: none;
+            border-left: 1px solid var(--border);
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: background .2s;
+            white-space: nowrap;
+        }
+        .promo-box button:hover { background: var(--gold-dim); }
+
+        .checkout-cta { width: 100%; margin-top: 20px; justify-content: center; padding: 17px; }
+        .continue-link { display: block; text-align: center; font-size: 13px; color: var(--muted); margin-top: 14px; transition: color .2s; }
+        .continue-link:hover { color: var(--gold); }
+
+        /* Empty cart */
+        .empty-cart-state {
+            display: none;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        .empty-cart-state i { font-size: 64px; color: var(--surface-3); margin-bottom: 24px; }
+        .empty-cart-state h2 { font-size: 30px; margin-bottom: 12px; }
+        .empty-cart-state p  { font-size: 16px; color: var(--muted); margin-bottom: 32px; }
+
+        @media (max-width: 900px) {
+            .cart-layout { grid-template-columns: 1fr; }
+            .cart-summary-panel { position: static; }
+        }
+        @media (max-width: 600px) {
+            .cart-table thead { display: none; }
+            .cart-table tbody td { display: block; padding: 8px 0; }
+            .cart-table tbody tr { display: block; border-bottom: 1px solid var(--border); padding: 20px 0; }
+            .cart-table tbody tr:last-child { border-bottom: none; }
+        }
+    </style>
+</head>
 <body>
-    <header>
-        <a href="index.html" class="logo"><img src="images/logo.png" alt="Enny's Luxury" class="logo-img"></a>
+
+    <header id="main-header" class="scrolled">
+        <a href="index.html" class="logo">
+            <img src="Images/logo.png" alt="Enny's Luxury" class="logo-img">
+        </a>
         <nav>
-            <ul>
+            <ul id="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="product-page.html">Collection</a></li>
-                <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
-                <li><a href="checkout.html">Checkout</a></li>
+                <li><a href="cart.html" class="active">Cart (<span id="cart-count">0</span>)</a></li>
+                <li><a href="checkout.html" class="nav-cta">Checkout</a></li>
             </ul>
+            <button class="hamburger" id="hamburger" aria-label="Open Menu">
+                <span></span><span></span><span></span>
+            </button>
         </nav>
     </header>
 
-    <div class="container" style="min-height: 60vh;">
-        <h2 class="section-title">Your Shopping Bag</h2>
+    <main class="cart-page">
+        <div class="container">
 
-        <div id="cart-contents">
-            <table class="cart-table" id="cart-items-table">
-                <thead>
-                    <tr>
-                        <th>Product Details</th>
-                        <th>Price</th>
-                        <th>Quantity</th>
-                        <th>Subtotal</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody id="cart-items-body">
-                    <!-- Items will be injected here via JS -->
-                </tbody>
-            </table>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="index.html">Home</a>
+                <span class="sep">›</span>
+                <a href="product-page.html">Collection</a>
+                <span class="sep">›</span>
+                <span class="current">Shopping Bag</span>
+            </nav>
 
-            <div class="cart-total">
-                Total: ₦<span id="cart-total-amount">0</span>
+            <!-- Empty state -->
+            <div class="empty-cart-state" id="emptyCartState">
+                <i class="fa-regular fa-bag-shopping"></i>
+                <h2>Your Bag is Empty</h2>
+                <p>Looks like you haven't added any luxury pieces yet.</p>
+                <a href="product-page.html" class="btn btn-gold">Discover the Collection</a>
             </div>
 
-            <div style="text-align: right;">
-                <a href="checkout.html" class="btn btn-solid">
-                    Proceed to Checkout</a>
+            <!-- Filled cart -->
+            <div id="cartContents">
+                <div class="cart-layout">
+                    <!-- Items -->
+                    <div>
+                        <h1 style="font-size: clamp(28px, 3vw, 40px); margin-bottom: 36px;">
+                            Shopping <em>Bag</em>
+                            <span id="itemCount" style="font-family: 'Outfit'; font-size: 16px; color: var(--muted); font-weight: 400; margin-left: 12px;"></span>
+                        </h1>
+                        <table class="cart-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 50%">Product</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Subtotal</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="cartItemsBody"></tbody>
+                        </table>
+
+                        <div style="margin-top: 28px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+                            <a href="product-page.html" class="btn btn-outline">
+                                <i class="fa-solid fa-arrow-left"></i> Continue Shopping
+                            </a>
+                            <button class="btn btn-gold-outline" id="clearCartBtn">
+                                <i class="fa-solid fa-trash"></i> Clear Bag
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Summary -->
+                    <div class="cart-summary-panel">
+                        <h3>Order <em>Summary</em></h3>
+
+                        <div class="summary-row"><span>Subtotal</span><span id="summarySubtotal">₦0</span></div>
+                        <div class="summary-row"><span>Shipping</span><span id="summaryShipping">₦5,000</span></div>
+                        <div class="summary-row" id="discountRow" style="display:none; color: #22c55e;">
+                            <span>Discount</span><span id="summaryDiscount">-₦0</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span id="summaryTotal">₦0</span>
+                        </div>
+
+                        <div class="promo-box">
+                            <input type="text" id="promoInput" placeholder="Promo code (try ENNY10)">
+                            <button id="applyPromo">Apply</button>
+                        </div>
+
+                        <a href="checkout.html" class="btn btn-gold checkout-cta" id="checkoutBtn">
+                            <i class="fa-solid fa-lock"></i> Secure Checkout
+                        </a>
+                        <a href="product-page.html" class="continue-link">
+                            <i class="fa-solid fa-arrow-left" style="font-size: 11px;"></i> Continue Shopping
+                        </a>
+
+                        <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; justify-content: center; gap: 16px;">
+                            <i class="fa-brands fa-cc-visa" style="font-size: 28px; color: var(--muted);"></i>
+                            <i class="fa-brands fa-cc-mastercard" style="font-size: 28px; color: var(--muted);"></i>
+                            <i class="fa-solid fa-lock" style="font-size: 20px; color: var(--muted); margin-top: 4px;"></i>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-
-        <div id="empty-cart-msg" style="text-align: center; display: none;">
-            <p style="font-size: 18px; margin-bottom: 30px; color: #a0a0a0;">Your luxurious bag is currently empty.</p>
-            <a href="product-page.html" class="btn btn-solid">Discover our Collection</a>
-        </div>
-    </div>
+    </main>
 
     <footer>
-        <p>&copy; 2026 Enny's Luxury. All rights reserved.</p>
+        <div class="footer-bottom">
+            <div class="container" style="padding: 22px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <p style="font-size: 13px; color: var(--muted);">&copy; 2026 Enny's Luxury. All rights reserved.</p>
+                <a href="index.html" style="font-size: 13px; color: var(--muted);">← Back to Home</a>
+            </div>
+        </div>
     </footer>
 
-    <script src="js/main.js"></script>
-</body>
+    <div id="cart-toast">
+        <span class="toast-icon"><i class="fa-solid fa-check"></i></span>
+        <span class="toast-text"><strong>Cart updated</strong></span>
+    </div>
 
+    <script src="js/main.js"></script>
+    <script>
+    const CART_KEY = 'ennyCart';
+    const SHIPPING = 5000;
+    let discount   = 0;
+
+    function fmt(n) { return '₦' + n.toLocaleString('en-NG'); }
+    function getCart() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } }
+    function saveCart(c) { localStorage.setItem(CART_KEY, JSON.stringify(c)); }
+
+    function renderCart() {
+        const cart    = getCart();
+        const isEmpty = cart.length === 0;
+
+        document.getElementById('emptyCartState').style.display = isEmpty ? 'block' : 'none';
+        document.getElementById('cartContents').style.display   = isEmpty ? 'none'  : 'block';
+
+        if (isEmpty) return;
+
+        let subtotal = 0;
+        const tbody = document.getElementById('cartItemsBody');
+        tbody.innerHTML = cart.map((item, idx) => {
+            const sub = item.price * (item.qty || 1);
+            subtotal += sub;
+            return `
+            <tr>
+                <td>
+                    <div class="cart-product">
+                        <img class="cart-product-img" src="${item.img || 'Images/shoe.JPG'}" alt="${item.name}">
+                        <div class="cart-product-info">
+                            <h4>${item.name}</h4>
+                            <p>Unit Price: ${fmt(item.price)}</p>
+                        </div>
+                    </div>
+                </td>
+                <td><span class="cart-price">${fmt(item.price)}</span></td>
+                <td>
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="changeQty(${idx}, -1)" aria-label="Decrease">−</button>
+                        <span class="qty-display">${item.qty || 1}</span>
+                        <button class="qty-btn" onclick="changeQty(${idx},  1)" aria-label="Increase">+</button>
+                    </div>
+                </td>
+                <td><span class="cart-price">${fmt(sub)}</span></td>
+                <td>
+                    <button class="remove-btn" onclick="removeItem(${idx})" aria-label="Remove item">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </td>
+            </tr>`;
+        }).join('');
+
+        // Counts
+        const totalCount = cart.reduce((s, i) => s + (i.qty || 1), 0);
+        document.getElementById('itemCount').textContent = `(${totalCount} item${totalCount > 1 ? 's' : ''})`;
+        document.querySelectorAll('#cart-count').forEach(el => el.textContent = totalCount);
+
+        // Totals
+        const total = subtotal + SHIPPING - discount;
+        document.getElementById('summarySubtotal').textContent = fmt(subtotal);
+        document.getElementById('summaryShipping').textContent = fmt(SHIPPING);
+        document.getElementById('summaryTotal').textContent    = fmt(total);
+
+        if (discount > 0) {
+            document.getElementById('discountRow').style.display = 'flex';
+            document.getElementById('summaryDiscount').textContent = '-' + fmt(discount);
+        } else {
+            document.getElementById('discountRow').style.display = 'none';
+        }
+    }
+
+    function changeQty(idx, delta) {
+        const cart = getCart();
+        cart[idx].qty = Math.max(1, (cart[idx].qty || 1) + delta);
+        saveCart(cart);
+        renderCart();
+    }
+
+    function removeItem(idx) {
+        const cart = getCart();
+        cart.splice(idx, 1);
+        saveCart(cart);
+        renderCart();
+        updateCartCount();
+    }
+
+    document.getElementById('clearCartBtn')?.addEventListener('click', () => {
+        if (confirm('Remove all items from your bag?')) {
+            saveCart([]);
+            renderCart();
+            updateCartCount();
+        }
+    });
+
+    document.getElementById('applyPromo')?.addEventListener('click', () => {
+        const code    = document.getElementById('promoInput').value.trim().toUpperCase();
+        const cart    = getCart();
+        const subtotal = cart.reduce((s, i) => s + i.price * (i.qty || 1), 0);
+        if (code === 'ENNY10' || code === 'MAISON10') {
+            discount = Math.round(subtotal * 0.1);
+            showToastMsg('✓ 10% promo applied!');
+        } else {
+            discount = 0;
+            if (code) showToastMsg('Invalid promo code. Try ENNY10');
+        }
+        renderCart();
+    });
+
+    function showToastMsg(msg) {
+        const toast = document.getElementById('cart-toast');
+        if (!toast) return;
+        const strong = toast.querySelector('strong');
+        if (strong) strong.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function updateCartCount() {
+        const c = getCart().reduce((s, i) => s + (i.qty || 1), 0);
+        document.querySelectorAll('#cart-count').forEach(el => el.textContent = c);
+    }
+
+    renderCart();
+    </script>
+</body>
 </html>

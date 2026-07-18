@@ -1,329 +1,213 @@
-// Enny's Luxury - Main Frontend JS & Local Data Layer
+/* ═══════════════════════════════════════════════════════════
+   Enny's Luxury — Main JavaScript
+   ═══════════════════════════════════════════════════════════ */
 
-document.addEventListener('DOMContentLoaded', () => {
-    const CART_KEY = 'ennys_luxury_cart';
-    const PRODUCTS_KEY = 'products';
-
-    // 1. DEFAULT SEED PRODUCTS
-    const DEFAULT_PRODUCTS = [
-        {
-            id: 'p1',
-            name: 'Baggy Jeans',
-            price: 15000,
-            category: 'Trousers',
-            image: 'images/baggy1.jpg',
-            description: 'Classic baggy jeans crafted with heavy-duty denim for style and comfort.'
-        },
-        {
-            id: 'p2',
-            name: "Men's Luxury Shirts",
-            price: 25000,
-            category: 'Outerwear',
-            image: 'images/shirt.jpg',
-            description: 'Premium tailored cotton shirt, perfect for casual elegance or formal attire.'
-        },
-        {
-            id: 'p3',
-            name: 'Signature Face Caps',
-            price: 8500,
-            category: 'Accessories',
-            image: 'images/cap.jpg',
-            description: 'Minimalist designer face cap with adjustable strap and embroidered detailing.'
-        },
-        {
-            id: 'p4',
-            name: "Men's Dress Shoes",
-            price: 45000,
-            category: 'Footwear',
-            image: 'images/shoe.jpg',
-            description: 'Handcrafted leather dress shoes featuring refined stitching and comfortable soles.'
-        },
-        {
-            id: 'p5',
-            name: 'Premium Leather Belts',
-            price: 12000,
-            category: 'Accessories',
-            image: 'images/belts.jpg',
-            description: 'Genuine leather belt finished with a brushed metallic buckle.'
-        },
-        {
-            id: 'p6',
-            name: 'Comfort Luxury Slides',
-            price: 18000,
-            category: 'Footwear',
-            image: 'images/slides.jpg',
-            description: 'Sleek slides offering padded comfort and understated elegance.'
-        },
-        {
-            id: 'p7',
-            name: 'Designer Sneakers',
-            price: 38000,
-            category: 'Footwear',
-            image: 'images/shoe.jpg',
-            description: 'Sporty yet luxurious low-top sneakers designed for all-day luxury.'
-        },
-        {
-            id: 'p8',
-            name: 'Elegant Silk Top',
-            price: 22000,
-            category: 'Dresses',
-            image: 'images/ladies-top.jpg',
-            description: 'Glistening silk top for women, perfect for sophisticated evening looks.'
-        }
-    ];
-
-    // Seed products in localStorage if empty
-    const seedProducts = () => {
-        let stored = localStorage.getItem(PRODUCTS_KEY);
-        if (!stored || JSON.parse(stored).length === 0) {
-            localStorage.setItem(PRODUCTS_KEY, JSON.stringify(DEFAULT_PRODUCTS));
-        }
-    };
-    seedProducts();
-
-    // 2. CART OPERATIONS
-    const getCart = () => {
-        return JSON.parse(localStorage.getItem(CART_KEY)) || [];
-    };
-
-    const saveCart = (cart) => {
-        localStorage.setItem(CART_KEY, JSON.stringify(cart));
-        updateCartCount();
-    };
-
-    const updateCartCount = () => {
-        const cart = getCart();
-        const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-        const countElements = document.querySelectorAll('#cart-count');
-        countElements.forEach(el => {
-            el.textContent = totalItems;
-        });
-    };
-
-    // Initialize cart count on load
+/* ── Cart ───────────────────────────────────────────────────── */
+function getCart() {
+    try { return JSON.parse(localStorage.getItem('ennyCart')) || []; }
+    catch { return []; }
+}
+function saveCart(cart) {
+    localStorage.setItem('ennyCart', JSON.stringify(cart));
+}
+function updateCartCount() {
+    const count = getCart().reduce((s, i) => s + (i.qty || 1), 0);
+    document.querySelectorAll('#cart-count').forEach(el => el.textContent = count);
+}
+function showToast(name) {
+    const toast = document.getElementById('cart-toast');
+    if (!toast) return;
+    const strong = toast.querySelector('strong');
+    if (strong) strong.textContent = name ? `${name} added` : 'Added to cart';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2800);
+}
+function addToCart(name, price, img) {
+    const cart = getCart();
+    const idx = cart.findIndex(i => i.name === name);
+    if (idx > -1) { cart[idx].qty = (cart[idx].qty || 1) + 1; }
+    else { cart.push({ name, price, img, qty: 1 }); }
+    saveCart(cart);
     updateCartCount();
+    showToast(name);
+}
+window.addToCart = addToCart;
 
-    const addToCart = (product) => {
-        let cart = getCart();
-        const existing = cart.find(item => item.id === product.id);
-        if (existing) {
-            existing.qty += 1;
-        } else {
-            cart.push({
-                id: product.id,
-                name: product.name,
-                price: Number(product.price),
-                qty: 1,
-                image: product.image,
-                category: product.category
-            });
+/* ── Header scroll effect ───────────────────────────────────── */
+const header = document.getElementById('main-header');
+if (header) {
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+}
+
+/* ── Mobile Nav ─────────────────────────────────────────────── */
+const hamburger = document.getElementById('hamburger');
+const navLinks   = document.getElementById('nav-links');
+if (hamburger && navLinks) {
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('open');
+        navLinks.classList.toggle('open');
+        document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+            hamburger.classList.remove('open');
+            navLinks.classList.remove('open');
+            document.body.style.overflow = '';
+        });
+    });
+    document.addEventListener('click', e => {
+        if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
+            hamburger.classList.remove('open');
+            navLinks.classList.remove('open');
+            document.body.style.overflow = '';
         }
-        saveCart(cart);
-    };
+    });
+}
 
-    // 3. CART TOAST NOTIFICATION
-    const showCartToast = (productName) => {
-        let toast = document.getElementById('cart-toast');
-        if (!toast) {
-            toast = document.createElement('div');
-            toast.id = 'cart-toast';
-            toast.innerHTML = `
-                <span class="toast-icon">✦</span>
-                <div class="toast-text">
-                    <strong id="toast-product-name"></strong>
-                    <span>Successfully added to your cart</span>
-                </div>
-            `;
-            document.body.appendChild(toast);
-        }
+/* ── Hero Carousel ──────────────────────────────────────────── */
+(function initCarousel() {
+    const track  = document.getElementById('carouselTrack');
+    const dots   = document.querySelectorAll('.dot');
+    const slides = document.querySelectorAll('.carousel-slide');
+    if (!track || slides.length === 0) return;
 
-        document.getElementById('toast-product-name').textContent = productName;
+    let current   = 0;
+    let autoTimer = null;
+    const INTERVAL = 5500;
 
-        // Clear any pending hide timer
-        if (toast._hideTimer) clearTimeout(toast._hideTimer);
+    function goTo(idx) {
+        slides[current].querySelectorAll('.slide-content > *').forEach(el => {
+            el.style.animation = 'none';
+        });
+        current = (idx + slides.length) % slides.length;
+        track.style.transform = `translateX(-${current * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
 
-        // Slide in
-        toast.classList.add('show');
-
-        // Slide out after 2.5s
-        toast._hideTimer = setTimeout(() => {
-            toast.classList.remove('show');
-        }, 2500);
-    };
-
-    // 4. PRODUCT CATALOG RENDERING (product-page.html)
-    const productGrid = document.getElementById('product-list');
-    if (productGrid) {
-        const renderCatalog = () => {
-            const products = JSON.parse(localStorage.getItem(PRODUCTS_KEY)) || DEFAULT_PRODUCTS;
-            productGrid.innerHTML = '';
-
-            if (products.length === 0) {
-                productGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #a0a0a0; font-size: 18px;">No products available at the moment.</p>';
-                return;
-            }
-
-            products.forEach(p => {
-                const itemDiv = document.createElement('div');
-                itemDiv.className = 'product-item';
-                itemDiv.innerHTML = `
-                    <div class="product-img-wrapper">
-                        <img src="${p.image || 'images/bgimage.jpg'}" alt="${p.name}">
-                    </div>
-                    <div class="product-info">
-                        <h3>${p.name}</h3>
-                        <div class="product-price">₦${Number(p.price).toLocaleString('en-NG')}</div>
-                        <button class="btn btn-solid add-to-cart-btn" data-id="${p.id}">Add to cart</button>
-                    </div>
-                `;
-                productGrid.appendChild(itemDiv);
-            });
-        };
-
-        renderCatalog();
-
-        // Listen for Add to Cart clicks using event delegation
-        productGrid.addEventListener('click', (e) => {
-            if (e.target.classList.contains('add-to-cart-btn')) {
-                const id = e.target.getAttribute('data-id');
-                const products = JSON.parse(localStorage.getItem(PRODUCTS_KEY)) || DEFAULT_PRODUCTS;
-                const product = products.find(p => p.id === id);
-
-                if (product) {
-                    addToCart(product);
-                    showCartToast(product.name);
-                }
-            }
+        // Replay animations on entering slide
+        const entering = slides[current];
+        entering.querySelectorAll('.slide-content > *').forEach((el, i) => {
+            el.style.animation = 'none';
+            void el.offsetHeight; // force reflow
+            el.style.animation = '';
+            el.style.animationDelay = `${i * 0.15}s`;
         });
     }
 
-    // 4. CART RENDERING (cart.html)
-    const cartItemsBody = document.getElementById('cart-items-body');
-    if (cartItemsBody) {
-        const renderCart = () => {
-            const cart = getCart();
-            cartItemsBody.innerHTML = '';
-            let total = 0;
-
-            if (cart.length === 0) {
-                document.getElementById('cart-contents').style.display = 'none';
-                document.getElementById('empty-cart-msg').style.display = 'block';
-                return;
-            } else {
-                document.getElementById('cart-contents').style.display = 'block';
-                document.getElementById('empty-cart-msg').style.display = 'none';
-            }
-
-            cart.forEach((item, index) => {
-                const tr = document.createElement('tr');
-
-                // Product Details (Image + Name)
-                const tdProduct = document.createElement('td');
-                tdProduct.style.display = 'flex';
-                tdProduct.style.alignItems = 'center';
-                tdProduct.style.gap = '20px';
-                
-                const img = document.createElement('img');
-                img.src = item.image || 'images/bgimage.jpg';
-                img.alt = item.name;
-                img.style.width = '60px';
-                img.style.height = '70px';
-                img.style.objectFit = 'cover';
-                img.style.border = '1px solid var(--border-color)';
-
-                const nameDiv = document.createElement('div');
-                nameDiv.textContent = item.name;
-                nameDiv.style.fontFamily = "'Playfair Display', serif";
-                nameDiv.style.fontSize = "16px";
-                nameDiv.style.fontWeight = "600";
-
-                tdProduct.appendChild(img);
-                tdProduct.appendChild(nameDiv);
-
-                // Price
-                const tdPrice = document.createElement('td');
-                tdPrice.textContent = `₦${item.price.toLocaleString('en-NG')}`;
-
-                // Quantity Adjustment (minus / value / plus)
-                const tdQty = document.createElement('td');
-                const qtyWrap = document.createElement('div');
-                qtyWrap.style.display = 'flex';
-                qtyWrap.style.alignItems = 'center';
-                qtyWrap.style.gap = '12px';
-
-                const decBtn = document.createElement('button');
-                decBtn.textContent = '−';
-                decBtn.style.background = 'transparent';
-                decBtn.style.border = '1px solid var(--border-color)';
-                decBtn.style.color = 'var(--text-color)';
-                decBtn.style.width = '26px';
-                decBtn.style.height = '26px';
-                decBtn.style.cursor = 'pointer';
-                decBtn.style.borderRadius = '2px';
-                decBtn.addEventListener('click', () => {
-                    if (item.qty > 1) {
-                        item.qty -= 1;
-                        saveCart(cart);
-                        renderCart();
-                    }
-                });
-
-                const qtySpan = document.createElement('span');
-                qtySpan.textContent = item.qty;
-                qtySpan.style.minWidth = '20px';
-                qtySpan.style.textAlign = 'center';
-                qtySpan.style.fontSize = '14px';
-
-                const incBtn = document.createElement('button');
-                incBtn.textContent = '+';
-                incBtn.style.background = 'transparent';
-                incBtn.style.border = '1px solid var(--border-color)';
-                incBtn.style.color = 'var(--text-color)';
-                incBtn.style.width = '26px';
-                incBtn.style.height = '26px';
-                incBtn.style.cursor = 'pointer';
-                incBtn.style.borderRadius = '2px';
-                incBtn.addEventListener('click', () => {
-                    item.qty += 1;
-                    saveCart(cart);
-                    renderCart();
-                });
-
-                qtyWrap.appendChild(decBtn);
-                qtyWrap.appendChild(qtySpan);
-                qtyWrap.appendChild(incBtn);
-                tdQty.appendChild(qtyWrap);
-
-                // Subtotal
-                const tdSubtotal = document.createElement('td');
-                const itemSubtotal = item.price * item.qty;
-                tdSubtotal.textContent = `₦${itemSubtotal.toLocaleString('en-NG')}`;
-                total += itemSubtotal;
-
-                // Action (Remove)
-                const tdAction = document.createElement('td');
-                const removeBtn = document.createElement('button');
-                removeBtn.textContent = 'Remove';
-                removeBtn.className = 'remove-btn';
-                removeBtn.addEventListener('click', () => {
-                    cart.splice(index, 1);
-                    saveCart(cart);
-                    renderCart();
-                });
-                tdAction.appendChild(removeBtn);
-
-                tr.appendChild(tdProduct);
-                tr.appendChild(tdPrice);
-                tr.appendChild(tdQty);
-                tr.appendChild(tdSubtotal);
-                tr.appendChild(tdAction);
-
-                cartItemsBody.appendChild(tr);
-            });
-
-            document.getElementById('cart-total-amount').textContent = total.toLocaleString('en-NG');
-        };
-
-        renderCart();
+    function startAuto() {
+        stopAuto();
+        autoTimer = setInterval(() => goTo(current + 1), INTERVAL);
     }
+    function stopAuto() {
+        clearInterval(autoTimer);
+    }
+
+    document.getElementById('prevBtn')?.addEventListener('click', () => { goTo(current - 1); startAuto(); });
+    document.getElementById('nextBtn')?.addEventListener('click', () => { goTo(current + 1); startAuto(); });
+    dots.forEach(dot => dot.addEventListener('click', () => { goTo(+dot.dataset.index); startAuto(); }));
+
+    // Touch/swipe support
+    let touchStartX = 0;
+    track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', e => {
+        const dx = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(dx) > 50) { goTo(dx > 0 ? current + 1 : current - 1); startAuto(); }
+    }, { passive: true });
+
+    // Pause on hover
+    track.addEventListener('mouseenter', stopAuto);
+    track.addEventListener('mouseleave', startAuto);
+
+    // Keyboard
+    document.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft')  { goTo(current - 1); startAuto(); }
+        if (e.key === 'ArrowRight') { goTo(current + 1); startAuto(); }
+    });
+
+    goTo(0);
+    startAuto();
+})();
+
+/* ── Animated counters ──────────────────────────────────────── */
+function animateCounter(el) {
+    const target = +el.dataset.target;
+    const duration = 1800;
+    const step = 16;
+    const increment = target / (duration / step);
+    let current = 0;
+    const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) { el.textContent = target.toLocaleString(); clearInterval(timer); }
+        else { el.textContent = Math.floor(current).toLocaleString(); }
+    }, step);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            counterObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.stat-number').forEach(el => counterObserver.observe(el));
+
+/* ── Scroll reveal ──────────────────────────────────────────── */
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.animationPlayState = 'running';
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal-left, .reveal-right, .feature-card, .testimonial-card, .cat-card, .stat-item').forEach(el => {
+    el.style.animationPlayState = 'paused';
+    revealObserver.observe(el);
 });
+
+/* ── Back to top ────────────────────────────────────────────── */
+const backToTop = document.getElementById('backToTop');
+if (backToTop) {
+    window.addEventListener('scroll', () => {
+        backToTop.classList.toggle('visible', window.scrollY > 500);
+    }, { passive: true });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+/* ── Newsletter ─────────────────────────────────────────────── */
+const nlForm = document.getElementById('newsletterForm');
+if (nlForm) {
+    nlForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const email = document.getElementById('nlEmail')?.value;
+        if (email) {
+            const btn = nlForm.querySelector('button');
+            if (btn) { btn.textContent = '✓ Subscribed!'; btn.style.background = '#22c55e'; }
+            setTimeout(() => {
+                if (btn) { btn.textContent = 'Subscribe'; btn.style.background = ''; }
+                nlForm.reset();
+            }, 3000);
+        }
+    });
+}
+
+/* ── Active nav highlight on scroll ─────────────────────────── */
+const sections = document.querySelectorAll('section[id], div[id]');
+const navItems = document.querySelectorAll('#nav-links li a');
+const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            navItems.forEach(a => {
+                a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`);
+            });
+        }
+    });
+}, { threshold: 0.4 });
+sections.forEach(s => sectionObserver.observe(s));
+
+/* ── Init cart count ─────────────────────────────────────────── */
+updateCartCount();

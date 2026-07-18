@@ -5,29 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Checkout — Enny's Luxury</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#0a0a0a;
-    --panel:#151515;
-    --cream:#f1f1f1;
-    --gold:#d4af37;
-    --gold-hover:#f3c63a;
-    --gold-dim:#8f7942;
-    --taupe:#a0a0a0;
-    --line:#333333;
+    --ink:#080808;
+    --panel:#111111;
+    --cream:#ffffff;
+    --gold:#c9a84c;
+    --gold-hover:#e8c97a;
+    --gold-dim:rgba(201,168,76,0.18);
+    --taupe:#8a8a8a;
+    --line:rgba(255,255,255,0.07);
     --error:#ff5555;
     --success:#7c9070;
+    --radius-sm:6px;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{
     background:var(--ink);
     color:var(--cream);
-    font-family:'Montserrat', sans-serif;
+    font-family:'Outfit', sans-serif;
     font-weight:300;
     min-height:100vh;
   }
-  h1,h2,h3,.serif{ font-family:'Playfair Display', serif; font-weight:600; letter-spacing:0.01em; }
+  h1,h2,h3,.serif{ font-family:'Playfair Display', serif; font-weight:400; letter-spacing:0.3px; line-height:1.2; }
 
   .topbar{
     display:flex; align-items:center; justify-content:space-between;
@@ -84,8 +85,8 @@
   .field label{ display:block; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--taupe); margin-bottom:8px; }
   .field input, .field select{
     width:100%; background:var(--ink); border:1px solid var(--line);
-    color:var(--cream); padding:13px 14px; font-family:'Montserrat',sans-serif; font-size:0.95rem;
-    border-radius:2px; outline:none; transition: border-color 0.2s ease;
+    color:var(--cream); padding:13px 14px; font-family:'Outfit',sans-serif; font-size:0.95rem;
+    border-radius:var(--radius-sm); outline:none; transition: border-color 0.2s ease;
   }
   .field input:focus, .field select:focus{ border-color:var(--gold); }
   .field.error input{ border-color:var(--error); }
@@ -98,27 +99,27 @@
   .pay-tab{
     flex:1; text-align:center; padding:14px 10px; border:1px solid var(--line);
     font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase; cursor:pointer;
-    color:var(--taupe); border-radius:2px; transition: all 0.2s ease;
+    color:var(--taupe); border-radius:var(--radius-sm); transition: all 0.2s ease;
     font-weight: 600;
   }
   .pay-tab.active{ border-color:var(--gold); color:var(--gold); }
 
   .card-visual{
     border:1px solid var(--gold-dim); border-radius:6px; padding:22px;
-    margin-bottom:24px; background:linear-gradient(135deg, rgba(212,175,55,0.08), transparent);
+    margin-bottom:24px; background:linear-gradient(135deg, rgba(201,168,76,0.08), transparent);
     font-family:'Playfair Display', serif;
   }
   .card-visual .num{ font-size:1.3rem; letter-spacing:0.12em; margin: 18px 0 14px; color: var(--gold); }
-  .card-visual .row{ display:flex; justify-content:space-between; font-size:0.75rem; color:var(--taupe); font-family:'Montserrat',sans-serif; letter-spacing:0.08em; text-transform:uppercase;}
+  .card-visual .row{ display:flex; justify-content:space-between; font-size:0.75rem; color:var(--taupe); font-family:'Outfit',sans-serif; letter-spacing:0.08em; text-transform:uppercase;}
 
   .submit-btn{
     width:100%; background:var(--gold); color:#000; border:none;
-    padding:17px; font-family:'Montserrat',sans-serif; font-size:0.85rem; letter-spacing:0.14em;
-    text-transform:uppercase; cursor:pointer; border-radius:2px; margin-top:8px;
+    padding:17px; font-family:'Outfit',sans-serif; font-size:0.85rem; letter-spacing:0.14em;
+    text-transform:uppercase; cursor:pointer; border-radius:var(--radius-sm); margin-top:8px;
     transition: background 0.2s ease, box-shadow 0.2s ease; position:relative;
     font-weight: 600;
   }
-  .submit-btn:hover{ background:var(--gold-hover); box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
+  .submit-btn:hover{ background:var(--gold-hover); box-shadow: 0 0 15px rgba(201, 168, 76, 0.4); }
   .submit-btn:disabled{ opacity:0.6; cursor:not-allowed; }
 
   .demo-note{
@@ -126,7 +127,7 @@
   }
 
   .summary-item{ display:flex; gap:14px; margin-bottom:20px; align-items:center; }
-  .summary-item img{ width:64px; height:76px; object-fit:cover; border-radius:2px; border:1px solid var(--line); background:#111; }
+  .summary-item img{ width:64px; height:76px; object-fit:cover; border-radius:var(--radius-sm); border:1px solid var(--line); background:#111; }
   .summary-item .meta{ flex:1; }
   .summary-item .meta .name{ font-family:'Playfair Display', serif; font-size:1.05rem; font-weight: 600; }
   .summary-item .meta .qty{ font-size:0.75rem; color:var(--taupe); margin-top:2px; }
@@ -137,12 +138,12 @@
   .totals-row.grand .amt{ color:var(--gold); }
 
   .promo{ display:flex; gap:8px; margin: 22px 0; }
-  .promo input{ flex:1; background:var(--ink); border:1px solid var(--line); color:var(--cream); padding:11px 12px; border-radius:2px; font-size:0.85rem; font-family: 'Montserrat', sans-serif; }
-  .promo button{ background:transparent; border:1px solid var(--gold); color:var(--gold); padding:0 18px; border-radius:2px; cursor:pointer; font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase; font-family: 'Montserrat', sans-serif; font-weight: 600; transition: all 0.2s; }
+  .promo input{ flex:1; background:var(--ink); border:1px solid var(--line); color:var(--cream); padding:11px 12px; border-radius:var(--radius-sm); font-size:0.85rem; font-family: 'Outfit', sans-serif; }
+  .promo button{ background:transparent; border:1px solid var(--gold); color:var(--gold); padding:0 18px; border-radius:var(--radius-sm); cursor:pointer; font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase; font-family: 'Outfit', sans-serif; font-weight: 600; transition: all 0.2s; }
   .promo button:hover{ background: var(--gold); color: #000; }
 
   .empty-cart{ text-align:center; padding:60px 20px; color:var(--taupe); font-family: 'Playfair Display', serif; font-size: 18px; }
-  .empty-cart a{ color:var(--gold); text-decoration: none; display: inline-block; margin-top: 15px; border: 1px solid var(--gold); padding: 10px 20px; transition: all 0.2s; }
+  .empty-cart a{ color:var(--gold); text-decoration: none; display: inline-block; margin-top: 15px; border: 1px solid var(--gold); padding: 10px 20px; border-radius: var(--radius-sm); transition: all 0.2s; }
   .empty-cart a:hover{ background: var(--gold); color: #000; }
 
   /* Confirmation overlay */
@@ -159,11 +160,11 @@
   }
   .overlay h2{ font-size:2.2rem; margin-bottom:14px; color: var(--gold); }
   .overlay p{ color:var(--taupe); line-height:1.7; margin-bottom:8px; font-size:0.95rem; }
-  .order-id{ font-family:'Montserrat',sans-serif; letter-spacing:0.1em; color:var(--gold); font-size:0.8rem; margin: 18px 0 28px; text-transform:uppercase; font-weight: 600; }
+  .order-id{ font-family:'Outfit',sans-serif; letter-spacing:0.1em; color:var(--gold); font-size:0.8rem; margin: 18px 0 28px; text-transform:uppercase; font-weight: 600; }
   .overlay .home-link{
     display:inline-block; border:1px solid var(--gold); color:var(--gold);
     padding:13px 32px; text-decoration:none; font-size:0.8rem; letter-spacing:0.12em;
-    text-transform:uppercase; border-radius:2px; transition: all 0.2s ease;
+    text-transform:uppercase; border-radius:var(--radius-sm); transition: all 0.2s ease;
     font-weight: 600;
   }
   .overlay .home-link:hover{ background:var(--gold); color:#000; }
@@ -178,7 +179,7 @@
 <body>
 
 <div class="topbar">
-  <a href="index.html" class="logo"><img src="images/logo.png" alt="Enny's Luxury" class="logo-img"></a>
+  <a href="index.html" class="logo"><img src="Images/logo.png" alt="Enny's Luxury" class="logo-img"></a>
   <div class="steps">
     <span>Cart</span><span class="sep">—</span>
     <span class="active">Checkout</span><span class="sep">—</span>
@@ -317,8 +318,8 @@
 </div>
 
 <script>
-const CART_KEY = 'ennys_luxury_cart';
-const ORDERS_KEY = 'ennys_luxury_orders';
+const CART_KEY = 'ennyCart';
+const ORDERS_KEY = 'ennys_luxury_orders_v2';
 
 function loadCart(){
   return JSON.parse(localStorage.getItem(CART_KEY) || '[]');
@@ -347,16 +348,16 @@ function renderSummary(){
   }
 
   cart.forEach(item => {
-    subtotal += item.price * item.qty;
+    subtotal += item.price * (item.qty || 1);
     const row = document.createElement('div');
     row.className = 'summary-item';
     row.innerHTML = `
-      <img src="${item.image || 'images/bgimage.jpg'}" alt="${item.name}">
+      <img src="${item.img || item.image || 'Images/bgimage.JPG'}" alt="${item.name}">
       <div class="meta">
         <div class="name">${item.name}</div>
-        <div class="qty">Qty ${item.qty}</div>
+        <div class="qty">Qty ${item.qty || 1}</div>
       </div>
-      <div class="price">${formatNaira(item.price * item.qty)}</div>
+      <div class="price">${formatNaira(item.price * (item.qty || 1))}</div>
     `;
     list.appendChild(row);
   });

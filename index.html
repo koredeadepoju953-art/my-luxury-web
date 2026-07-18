@@ -4,55 +4,450 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enny's Luxury | Home</title>
+    <title>Enny's Luxury | Premium Footwear</title>
+    <meta name="description" content="Discover a curated selection of world-class luxury footwear at Enny's Luxury. Meticulously crafted for those who demand uncompromising style and comfort.">
     <link rel="stylesheet" href="CSS/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
-    <header>
-        <a href="index.html" class="logo"><img src="images/logo.png" alt="Enny's Luxury" class="logo-img"></a>
+
+    <!-- ══════════════════════════════════════════
+         NAV
+    ══════════════════════════════════════════ -->
+    <header id="main-header">
+        <a href="index.html" class="logo">
+            <img src="Images/logo.png" alt="Enny's Luxury" class="logo-img">
+        </a>
         <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
+            <ul id="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
                 <li><a href="product-page.html">Collection</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#ceo">Our Story</a></li>
                 <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
-                <li><a href="checkout.html">Checkout</a></li>
+                <li><a href="product-page.html" class="nav-cta">Shop Now</a></li>
             </ul>
+            <button class="hamburger" id="hamburger" aria-label="Open Menu">
+                <span></span><span></span><span></span>
+            </button>
         </nav>
     </header>
 
-    <div class="hero">
-        <div class="hero-logo-bg" aria-hidden="true"></div>
-        <h1>Unveil Your True Elegance</h1>
-        <p>Discover a curated selection of premium apparel and footwear, designed for those who appreciate the finer
-            things in life. Step into extraordinary luxury.</p>
-        <a href="product-page.html" class="btn btn-solid">Explore the Collection</a>
-    </div>
+    <!-- ══════════════════════════════════════════
+         HERO CAROUSEL
+    ══════════════════════════════════════════ -->
+    <section class="hero-carousel" id="home" aria-label="Hero Slideshow">
+        <div class="carousel-track" id="carouselTrack">
 
-    <div class="container">
-        <h2 class="section-title">Why Choose Enny's Luxury</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>Uncompromising Quality</h3>
-                <p>Every piece in our collection is carefully inspected and crafted with precision to ensure it meets
-                    our rigorous standards of excellence and exclusivity.</p>
+            <!-- Slide 1 -->
+            <div class="carousel-slide" style="background-image: url('Images/hero1.png');">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <span class="slide-tag">New Collection 2026</span>
+                    <h1>Step Into <em>Elegance</em></h1>
+                    <p>Meticulously crafted luxury footwear for those who demand absolute excellence.</p>
+                    <div class="hero-ctas">
+                        <a href="product-page.html" class="btn btn-gold">Explore Collection</a>
+                        <a href="#about" class="btn btn-outline">Our Story</a>
+                    </div>
+                </div>
             </div>
-            <div class="card">
-                <h3>Global & Secure Delivery</h3>
-                <p>No matter where you are, our trusted logistics network ensures your luxury items arrive safely,
-                    discreetly, and swiftly to your doorstep worldwide.</p>
+
+            <!-- Slide 2 -->
+            <div class="carousel-slide" style="background-image: url('Images/hero2.png');">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <span class="slide-tag">Exclusive Drops</span>
+                    <h1>Crafted for <em>Royalty</em></h1>
+                    <p>Every stitch, every sole — a testament to unparalleled artistry and timeless style.</p>
+                    <div class="hero-ctas">
+                        <a href="product-page.html" class="btn btn-gold">Shop Women's</a>
+                        <a href="#features" class="btn btn-outline">Why Choose Us</a>
+                    </div>
+                </div>
             </div>
-            <div class="card">
-                <h3>Trusted Payments</h3>
-                <p>Experience complete peace of mind with our highly secure, encrypted checkout process tailored for
-                    your seamless and elegant shopping journey..</p>
+
+            <!-- Slide 3 -->
+            <div class="carousel-slide" style="background-image: url('Images/hero3.png');">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <span class="slide-tag">Limited Edition</span>
+                    <h1>Define Your <em>Legacy</em></h1>
+                    <p>Premium materials. Iconic silhouettes. Delivered to your door, anywhere in the world.</p>
+                    <div class="hero-ctas">
+                        <a href="product-page.html" class="btn btn-gold">View Limited Drops</a>
+                        <a href="checkout.html" class="btn btn-outline">Order Now</a>
+                    </div>
+                </div>
             </div>
+
+        </div>
+
+        <!-- Controls -->
+        <button class="carousel-btn prev" id="prevBtn" aria-label="Previous slide">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button class="carousel-btn next" id="nextBtn" aria-label="Next slide">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <!-- Dots -->
+        <div class="carousel-dots" id="carouselDots">
+            <button class="dot active" data-index="0" aria-label="Slide 1"></button>
+            <button class="dot" data-index="1" aria-label="Slide 2"></button>
+            <button class="dot" data-index="2" aria-label="Slide 3"></button>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         MARQUEE TICKER
+    ══════════════════════════════════════════ -->
+    <div class="ticker-wrapper">
+        <div class="ticker-track">
+            <span>Luxury Footwear</span><span class="sep">✦</span>
+            <span>Premium Craftsmanship</span><span class="sep">✦</span>
+            <span>Global Delivery</span><span class="sep">✦</span>
+            <span>Exclusive Collections</span><span class="sep">✦</span>
+            <span>Handcrafted Excellence</span><span class="sep">✦</span>
+            <span>Timeless Style</span><span class="sep">✦</span>
+            <span>Luxury Footwear</span><span class="sep">✦</span>
+            <span>Premium Craftsmanship</span><span class="sep">✦</span>
+            <span>Global Delivery</span><span class="sep">✦</span>
+            <span>Exclusive Collections</span><span class="sep">✦</span>
+            <span>Handcrafted Excellence</span><span class="sep">✦</span>
+            <span>Timeless Style</span><span class="sep">✦</span>
         </div>
     </div>
 
+    <!-- ══════════════════════════════════════════
+         STATS / NUMBERS
+    ══════════════════════════════════════════ -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="5000">0</span><span class="stat-plus">+</span>
+                    <p class="stat-label">Happy Customers</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="200">0</span><span class="stat-plus">+</span>
+                    <p class="stat-label">Shoe Designs</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="15">0</span><span class="stat-plus">+</span>
+                    <p class="stat-label">Countries Delivered</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="8">0</span><span class="stat-plus"></span>
+                    <p class="stat-label">Years of Excellence</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         FEATURED CATEGORIES
+    ══════════════════════════════════════════ -->
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">Curated Collections</span>
+                <h2 class="section-title">Shop by <em>Category</em></h2>
+                <p class="section-subtitle">Discover our handpicked selections for every occasion</p>
+            </div>
+            <div class="categories-grid">
+                <a href="product-page.html" class="cat-card" style="background-image: url('Images/shoe.JPG')">
+                    <div class="cat-overlay"></div>
+                    <div class="cat-content">
+                        <span class="cat-tag">Bestseller</span>
+                        <h3>Men's Oxford</h3>
+                        <span class="cat-link">Shop Now <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+                <a href="product-page.html" class="cat-card" style="background-image: url('Images/slides.JPG')">
+                    <div class="cat-overlay"></div>
+                    <div class="cat-content">
+                        <h3>Slides & Loafers</h3>
+                        <span class="cat-link">Shop Now <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+                <a href="product-page.html" class="cat-card" style="background-image: url('Images/ladies-top.jpg')">
+                    <div class="cat-overlay"></div>
+                    <div class="cat-content">
+                        <span class="cat-tag">New In</span>
+                        <h3>Women's Heels</h3>
+                        <span class="cat-link">Shop Now <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+                <a href="product-page.html" class="cat-card" style="background-image: url('Images/baggy1.jpg')">
+                    <div class="cat-overlay"></div>
+                    <div class="cat-content">
+                        <h3>Accessories</h3>
+                        <span class="cat-link">Shop Now <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         WHY CHOOSE US
+    ══════════════════════════════════════════ -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">The Enny's Difference</span>
+                <h2 class="section-title">Why Choose <em>Enny's Luxury</em></h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-gem"></i></div>
+                    <h3>Uncompromising Craftsmanship</h3>
+                    <p>Every pair is constructed using premium full-grain leathers and exotic materials — each one a wearable masterpiece built to stand the test of time.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-globe"></i></div>
+                    <h3>Worldwide Secure Delivery</h3>
+                    <p>Our trusted global logistics network ensures your footwear arrives safely, discreetly packed, and swiftly delivered to your doorstep anywhere on earth.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-lock"></i></div>
+                    <h3>Trusted & Secure Payments</h3>
+                    <p>Shop with total confidence via our fully encrypted checkout — protected by industry-leading payment security, so your journey stays seamless and safe.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-rotate-left"></i></div>
+                    <h3>Hassle-Free Returns</h3>
+                    <p>Not satisfied? Our 30-day easy return policy ensures you are never stuck with a purchase that doesn't meet your expectations. No questions asked.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+                    <h3>Dedicated Support</h3>
+                    <p>Our luxury concierge team is available around the clock to assist you — from sizing queries to style advice and post-purchase care guidance.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-award"></i></div>
+                    <h3>Authenticity Guaranteed</h3>
+                    <p>Every item ships with our Certificate of Authenticity. We source exclusively from the world's finest ateliers, so you always receive the real thing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         CEO / BRAND STORY
+    ══════════════════════════════════════════ -->
+    <section class="ceo-section" id="ceo">
+        <div class="container">
+            <div class="ceo-grid">
+                <div class="ceo-image-wrapper reveal-left">
+                    <div class="ceo-image-frame">
+                        <img src="Images/ceo.png" alt="Enny — Founder & CEO of Enny's Luxury" class="ceo-img">
+                    </div>
+                    <div class="ceo-badge">
+                        <i class="fa-solid fa-crown"></i>
+                        <span>Founder & CEO</span>
+                    </div>
+                </div>
+                <div class="ceo-content reveal-right">
+                    <span class="section-eyebrow">The Visionary Behind the Brand</span>
+                    <h2>Meet <em>Enny</em></h2>
+                    <div class="gold-divider"></div>
+                    <p class="ceo-quote">"Every shoe I design carries a piece of my soul. Luxury, to me, is not a price tag — it's a feeling, a statement, and a promise."</p>
+                    <p>Enny is a passionate entrepreneur and luxury footwear designer who founded Enny's Luxury with one powerful conviction: that every person deserves to walk with confidence and elegance. Growing up with a deep love for art and fashion, she transformed her passion into a globally admired brand.</p>
+                    <p>With over 8 years of experience in the luxury goods industry and partnerships with master cobblers across Europe and West Africa, Enny has built a collection that perfectly marries cultural heritage with contemporary sophistication.</p>
+                    <div class="ceo-stats">
+                        <div class="ceo-stat"><strong>8+</strong><span>Years in Luxury</span></div>
+                        <div class="ceo-stat"><strong>200+</strong><span>Designs Created</span></div>
+                        <div class="ceo-stat"><strong>15+</strong><span>Countries Served</span></div>
+                    </div>
+                    <a href="#about" class="btn btn-gold-outline">Read Our Full Story</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         ABOUT / BRAND INFO
+    ══════════════════════════════════════════ -->
+    <section class="about-section" id="about">
+        <div class="about-bg-text" aria-hidden="true">ENNY'S</div>
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content reveal-left">
+                    <span class="section-eyebrow">Our Brand</span>
+                    <h2>The <em>Enny's Luxury</em> Story</h2>
+                    <div class="gold-divider"></div>
+                    <p>Born from a vision of accessible luxury, Enny's Luxury was founded to bring the world's finest footwear to discerning customers across Africa and beyond. We believe that great shoes are not merely accessories — they are statements of identity, chapters of a story, marks of a life well-lived.</p>
+                    <p>Our atelier sources exclusively from heritage tanneries and skilled artisans who share our obsession with quality. From initial sketch to final stitch, every pair undergoes a rigorous 27-point quality inspection before it earns the Enny's Luxury seal.</p>
+                    <div class="about-values">
+                        <div class="value-item">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>Ethically sourced premium materials</span>
+                        </div>
+                        <div class="value-item">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>Handcrafted by master artisans</span>
+                        </div>
+                        <div class="value-item">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>27-point quality inspection</span>
+                        </div>
+                        <div class="value-item">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>Sustainable packaging</span>
+                        </div>
+                    </div>
+                    <a href="product-page.html" class="btn btn-gold">Explore the Collection</a>
+                </div>
+                <div class="about-images reveal-right">
+                    <div class="about-img-main">
+                        <img src="Images/shoe.JPG" alt="Luxury shoe craftsmanship">
+                    </div>
+                    <div class="about-img-accent">
+                        <img src="Images/belts.JPG" alt="Premium leather accessories">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         TESTIMONIALS
+    ══════════════════════════════════════════ -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">Customer Love</span>
+                <h2 class="section-title">What Our <em>Clients Say</em></h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"I ordered a pair of Oxford brogues and was blown away by the quality. The leather is absolutely divine and the packaging felt like opening a gift to myself."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div><strong>Adaeze O.</strong><span>Lagos, Nigeria</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card featured">
+                    <div class="stars">★★★★★</div>
+                    <p>"Enny's Luxury is the real deal. I've been a customer for 3 years and every purchase has exceeded expectations. The customer service is exceptional — they truly care."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">K</div>
+                        <div><strong>Kofi M.</strong><span>Accra, Ghana</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Received my heels in London within 5 days. The craftsmanship is extraordinary — I've worn them to two formal events and received so many compliments. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">F</div>
+                        <div><strong>Fatima B.</strong><span>London, UK</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         NEWSLETTER
+    ══════════════════════════════════════════ -->
+    <section class="newsletter-section">
+        <div class="newsletter-bg"></div>
+        <div class="container">
+            <div class="newsletter-content">
+                <span class="section-eyebrow">Stay in the Loop</span>
+                <h2>Join the <em>Inner Circle</em></h2>
+                <p>Be the first to know about exclusive drops, private sales, and curated style inspiration.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" id="nlEmail" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-gold">Subscribe</button>
+                </form>
+                <p class="newsletter-note"><i class="fa-solid fa-shield-halved"></i> No spam. Unsubscribe anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         FOOTER
+    ══════════════════════════════════════════ -->
     <footer>
-        <p>&copy; 2026 Enny's Luxury. All rights reserved.</p>
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <img src="Images/logo.png" alt="Enny's Luxury" class="footer-logo">
+                        <p>World-class luxury footwear for the discerning individual. Crafted with passion. Delivered with pride.</p>
+                        <div class="social-links">
+                            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                            <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-links-col">
+                        <h4>Shop</h4>
+                        <ul>
+                            <li><a href="product-page.html">New Arrivals</a></li>
+                            <li><a href="product-page.html">Men's Collection</a></li>
+                            <li><a href="product-page.html">Women's Collection</a></li>
+                            <li><a href="product-page.html">Accessories</a></li>
+                            <li><a href="product-page.html">Sale</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-col">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#about">Our Story</a></li>
+                            <li><a href="#ceo">Meet the CEO</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Press</a></li>
+                            <li><a href="#">Sustainability</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-col">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#">Shipping Policy</a></li>
+                            <li><a href="#">Returns & Exchanges</a></li>
+                            <li><a href="#">Size Guide</a></li>
+                            <li><a href="#">FAQ</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Enny's Luxury. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
     </footer>
+
+    <!-- Cart toast -->
+    <div id="cart-toast">
+        <span class="toast-icon">✦</span>
+        <span class="toast-text"><strong>Added to cart</strong></span>
+    </div>
+
+    <!-- Back to top -->
+    <button id="backToTop" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
 
     <script src="js/main.js"></script>
 </body>
